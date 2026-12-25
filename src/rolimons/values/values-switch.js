@@ -40,7 +40,8 @@ RB.values = (function () {
 
   try {
     // (the settings first: whose values are shown hangs on them; src/shared/settings.js, loaded before this)
-    Promise.all([RB.settings.ready, chrome.storage.local.get(DATA)]).then(
+    // (the copy too: in the public copy it came with the person's yes, src/agree/gate.js)
+    Promise.all([RB.settings.ready, RB.firstSwitches() || chrome.storage.local.get(DATA)]).then(
       ([, o]) => {
         read = true;
         source = RB.settings.source('roli');

@@ -31,6 +31,7 @@ var RB = globalThis.RB || (globalThis.RB = {});
   let state = null; // 'yes', 'no' or 'none' (never answered, unreadable, or a yes to other words); null until it's read
   let older = false; // (a yes to other words)
   const SWITCHES = ['settings:v1', 'usd:off', 'values:source']; // (src/shared/settings.js's own three)
+  const VALUES = SITE && location.hostname === 'www.rolimons.com' ? ['rtval:v1'] : [];
   let switches = null; // (as read with the answer, while the parts waiting for a yes start)
   const queue = [];
   const watchers = [];
@@ -114,7 +115,7 @@ var RB = globalThis.RB || (globalThis.RB = {});
       take(changes[KEY].newValue);
     });
   }
-  (async () => await chrome.storage.local.get(SITE ? [KEY, ...SWITCHES] : KEY))().then(
+  (async () => await chrome.storage.local.get(SITE ? [KEY, ...SWITCHES, ...VALUES] : KEY))().then(
     (o) => {
       if (told) return;
       if (SITE) switches = o;
