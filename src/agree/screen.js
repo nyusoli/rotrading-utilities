@@ -42,7 +42,7 @@ RB.agreeLook = (() => {
     ['open', 'Is it open source?', 'Yes.', 'All of its code is public, under the MIT license. None of it is hidden or scrambled.'],
     ['scan', 'Can I check it myself?', 'Yes.', 'Read the code, or give it to any AI agent and ask it to look for security problems.'],
     ['update', 'Will I be told about updates?', 'When it matters.', 'Your browser installs updates by itself, without a notice. If one changes what this extension reads, keeps or sends, this screen comes back, and nothing runs until you agree again.'],
-    ['keep', 'What does it keep?', '', 'On this computer: your settings, blocked list, ad history, copies of your trades, your Roblox id and the last 400 players you looked up. The blocked list syncs if your browser does.'],
+    ['keep', 'What does it keep?', '', 'On this computer: your settings, blocked list, ad history, copies of your trades and your Roblox id. Players you look up are forgotten after a day. The blocked list syncs if your browser does.'],
     ['read', 'What does it read?', '', "Rolimon's pages, and Roblox's trade, profile and item pages, when you open them. Your trades, items and ads, and the items of players you trade with or look up. New trades and value changes, every minute your browser is open."],
   ];
   // [logo, who, whether a cookie goes there, what it gets]
@@ -53,6 +53,8 @@ RB.agreeLook = (() => {
     ['ours', 'Our server', false, 'Gets the ids of ad posters, yours too, and of players you block. Asked for value changes every minute.'],
   ];
   const WHO_NOTE = "An id is the number in a profile's link. Each site sees your IP address, as any site does.";
+
+  const NEW = 'New: players you look up are forgotten after a day.'; // (what this VERSION of the gate's changed, for who agreed before)
 
   // the question. update: the extension was updated, or its words have changed since a yes
   const ask = ({ update }) => [
@@ -72,7 +74,7 @@ RB.agreeLook = (() => {
       el('div', { class: 'agree-in' },
         button('agree', 'Agree and start', 'agree-yes'), button('decline', 'No thanks', 'agree-no'),
         el('a', { href: '../../PRIVACY.md', target: '_blank' }, 'Privacy policy'), ...source(), // (the pop-up has no room for the second)
-        el('p', {}, update ? 'It stays off until you agree. Your lists and settings are still here.' : 'It does nothing until you agree.'))),
+        el('p', {}, update ? NEW + ' It stays off until you agree. Your lists and settings are still here.' : 'It does nothing until you agree.'))),
   ];
   const end = (title, words, ...more) => [el('div', { class: 'agree-end' }, el('h1', {}, title), el('p', {}, words), ...more)];
   const declined = ({ popup }) => end('It stays off', popup ? 'Changed your mind? Go back and agree.' : "Changed your mind? Click the extension's icon, any time.", button('again', 'Go back', 'agree-no'));

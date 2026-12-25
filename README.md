@@ -104,7 +104,7 @@ about once a minute (each has a switch in the pop-up).
 
 **Its permissions:** `storage` (your settings, your blocked list, your trades and copies of values, on your computer;
 the blocked list also through your browser's sync, if it's on), `alarms` and `notifications` (trade notifications and
-alerts), and four sites its background asks: trades.roblox.com, api.rolimons.com, routility.io and
+alerts; an alarm also forgets the players you looked up, a day after), and four sites its background asks: trades.roblox.com, api.rolimons.com, routility.io and
 tradedata.soliviolet.link (below).
 
 **Reads with your login.** Some features read your own trades and items from Roblox, the same requests Roblox's own

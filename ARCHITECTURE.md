@@ -57,6 +57,7 @@ src/
     quick-trade-reads.js     a trade's items, quickly, for the trade search
     trade-notifications.js   trades received, sent, completed, declined
     value-alerts.js          value changes and sales
+    forget.js                players you looked up, forgotten after a day
 
   popup/                     the settings, behind the toolbar's icon
     popup.html  .js  .css    the window
@@ -134,6 +135,7 @@ icons/                       the toolbar's icon
 | USD on Rolimon's | `src/rolimons/values/usd.js` |
 | Trade notifications | `src/background/trade-notifications.js` |
 | Value and sale alerts | `src/background/value-alerts.js` |
+| Looked-up players forgotten after a day | `src/background/forget.js` |
 | A dynamic head's ids | `facesKept` and `playerFaces` in `src/background/roblox-values.js`; made in `readUsd` in `src/background/service-worker.js` |
 | A setting | `LIST` in `src/shared/settings.js` |
 
@@ -233,9 +235,10 @@ what's drawn, and start one of the paced reads (an item's chart, whether a trade
 | `usd:v2`, `rtval:v1`, `rttag:v1`, `rtacr:v1`, `rtface:v1` | RoUtility's catalog: USD, values, tags, acronyms, heads |
 | `rolival:v1`, `roliname:v1`, `roliproj:v1` | Rolimon's item list: values, names, projected items |
 | `rolifaces:v1` | not in this copy (the authors' own: [below](#the-server)) |
-| `roliplayer:v2` | players' totals, for 30 minutes |
+| `roliplayer:v2` | players' totals: used for 30 minutes, gone after a day |
 | `rbtrade:…`, `rbquick:…` | trades already read, in full and the quick way |
-| `rbown:…`, `rbrepeat:v1`, `rbnft:…` | who owns what, your recent trades, Not For Trade items |
+| `rbown:…`, `rbrepeat:v1` | who owns what, your recent trades |
+| `rbnft:…` | players' Not For Trade items, gone after a day |
 | `tradenotify:v1`, `tradenotify:own`, `alerts:v1`, `alerts:items:v1` | what's already been notified; your items, for the alerts |
 | `rbwait:…`, `roliplayer:blocked` | how long to leave a site alone |
 | `pi:pruned`, `bs:pruned` | when old entries were last cleared |

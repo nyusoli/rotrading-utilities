@@ -12,7 +12,7 @@
 
 var RB = globalThis.RB || (globalThis.RB = {});
 (function () {
-  const VERSION = 1;
+  const VERSION = 2; // (2: v1.33.6, the players looked up go after a day)
   const KEY = 'agreed:v1';
 
   const SITE = !!globalThis.document && location.protocol !== 'chrome-extension:'; // (a website's page)

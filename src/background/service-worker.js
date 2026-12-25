@@ -589,3 +589,5 @@ importScripts('trade-notifications.js');
 // Value change and sale alerts: the data server's change feeds looked at now and then (chrome.alarms), the player's
 // items from Roblox
 importScripts('value-alerts.js');
+// The players looked up, forgotten a day after (chrome.alarms)
+importScripts('forget.js');

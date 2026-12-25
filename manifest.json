@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "RoTrading Utilities",
-  "version": "1.33.5",
+  "version": "1.33.6",
   "description": "Ad bot warnings, a Block button and a blocked list for Rolimon's trade ads, plus values and win or loss on Roblox trades.",
   "permissions": [
     "storage",

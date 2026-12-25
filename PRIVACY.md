@@ -28,17 +28,20 @@ the requests above. It doesn't read your messages, your browser's history or any
 
 All of this is in the extension's own storage on your computer:
 
-- **Your settings,** and your answer on the first screen. After a "No thanks" that answer is all it keeps.
+- **Your settings,** and your answer on the first screen. After a "No thanks" that answer is all it keeps. If you had
+  agreed before, and say "No thanks" when an update asks again, nothing runs: what it had kept stays as it was until you agree or
+  uninstall it.
 - **Your blocked list:** the players' ids, names and pictures, the day you blocked them, and their ad numbers over time.
   After you unblock someone, those numbers go after about 30 days; the address of their picture stays.
 - **Your trades,** so that each is read only once: both players' ids and names, the items and the Robux. The newest
   5,000, and up to 3,000 more read by the search.
 - **What the other players in your trades own,** as far as your trades go: which of the items they offered they still have (a day),
-  which items a player on Rolimon's calculator or ad creator marked Not For Trade, and who you lately sent trades to.
+  and who you lately sent trades to.
 - **Your trade ads,** removed ones too, so you can post them again: 3,000 for each account.
 - **Your Roblox id and the items you can trade,** for the alerts about your items.
-- **Players' values:** the last 400 players whose Roblox profile you opened, with the time, their value, their RAP and their total in
-  USD.
+- **Players you look up, for a day:** whose Roblox profile you opened, with the time, their value and their total in USD, and whose
+  inventory you had open in Rolimon's trade calculator or ad creator, with the time and the items they marked Not For Trade or tagged
+  with what they ask. After a day they're deleted, or when the browser next starts if it was closed.
 - **Copies of public data:** item values and lists, charts, and the ad counts and bot warnings of players whose ads you
   saw (cleared within two days).
 
