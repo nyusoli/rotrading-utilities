@@ -1,0 +1,15 @@
+/* An item's page on Rolimon's (src/rolimons/items/item-page.js): each part stays hidden until it's in its place. */
+
+/* In detail. An item's own page (src/rolimons/items/item-page.js): the parts it rearranges (the big box's Overview and More Info,
+   the row of boxes under it) stay hidden in their places, as big as they are, until it has put them in their new order
+   (it marks each data-rb-done), so Rolimon's old layout never shows, not even for a frame. Should the script ever fail,
+   they show anyway after 1.5 s, Rolimon's own way. Injected with the page's start, before anything is drawn (manifest:
+   content_scripts css). With the settings' "Item pages rearranged" off (<html data-rb-off>, src/shared/settings.js) only
+   the row of boxes waits (for the USD box), the Overview and More Info are Rolimon's as they come. */
+html[data-rb-item-page]:not([data-rb-off~="roli-item-layout"]) #stats-pane-overview:not([data-rb-done]) > *,
+html[data-rb-item-page]:not([data-rb-off~="roli-item-layout"]) #stats-pane-more-info:not([data-rb-done]) > *,
+html[data-rb-item-page] .value-stats-grid:not([data-rb-done]) > * {
+  visibility: hidden;
+  animation: rb-item-page-show 0s linear 1.5s forwards;
+}
+@keyframes rb-item-page-show { to { visibility: visible; } }

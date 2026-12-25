@@ -1,0 +1,77 @@
+/* Proof (src/roblox/trades/proof.js): .rb-pf. */
+
+/* In detail. "Proof" on a completed trade (src/roblox/trades/proof.js): the button in the trade window's heading, in the extension's outlined
+   look (the trades list's Decline: src/roblox/trades/trades-list.css), and its pop-up at the window's bottom right, the extension's own
+   dark card (its pop-up's colours, src/popup/popup.css: #1e2023, the box #2a2d31, Rolimon's blue #0084dd for the values chosen
+   and for Copy) in Roblox's type. Everything under rb-pf- classes. */
+
+/* the button, after "@username ↗" on the heading's line, its middle on the line's */
+.rb-pf-btn {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; box-sizing: border-box;
+  position: relative; height: 26px; margin: 0 0 0 6px; padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 13px; background: rgba(255, 255, 255, 0.04);
+  font: inherit; font-size: 14px; font-weight: 600; line-height: 24px; letter-spacing: normal; text-transform: none;
+  color: var(--color-content-emphasis, #f7f7f8); white-space: nowrap; cursor: pointer;
+}
+.rb-pf-btn:hover { border-color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.1); }
+.rb-pf-btn:focus-visible { outline: 2px solid rgba(0, 132, 221, 0.7); outline-offset: 2px; }
+/* (where it wouldn't fit after the ↗: a line of its own under the heading, right under the ↗: src/roblox/trades/proof.js puts
+   its padding) */
+.rb-pf-row { display: flex; margin: 2px 0 10px; }
+.rb-pf-row > .rb-pf-btn { margin-left: 0; }
+.light-theme .rb-pf-btn { border-color: rgba(0, 0, 0, 0.3); background: rgba(0, 0, 0, 0.03); }
+.light-theme .rb-pf-btn:hover { border-color: rgba(0, 0, 0, 0.55); background: rgba(0, 0, 0, 0.07); }
+
+/* the pop-up */
+.rb-pf {
+  position: fixed; right: 16px; bottom: 16px; z-index: 100000; box-sizing: border-box;
+  width: 340px; max-width: calc(100vw - 32px); padding: 12px 14px 14px; border-radius: 10px;
+  background: #1e2023; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  color: #e6e8eb; font-size: 14px; line-height: 20px; font-weight: 400; text-align: left; letter-spacing: normal;
+}
+.rb-pf * { box-sizing: border-box; }
+.rb-pf button { font: inherit; color: inherit; margin: 0; }
+.rb-pf-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.rb-pf-title { font-size: 15px; font-weight: 600; color: #f7f7f8; margin-right: auto; }
+
+/* the values: two halves, the chosen one on Rolimon's blue (as the extension's own pop-up) */
+.rb-pf-seg { display: flex; flex: none; height: 28px; border-radius: 6px; overflow: hidden; background: #3a3e44; }
+.rb-pf-src {
+  display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 10px; border: 0; border-radius: 0;
+  background: transparent; font-size: 13px; font-weight: 600; line-height: 16px; color: #fff; opacity: 0.6; cursor: pointer;
+}
+.rb-pf-src:hover:not(:disabled):not([aria-checked="true"]) { opacity: 0.85; }
+.rb-pf-src[aria-checked="true"] { background: #0084dd; opacity: 1; cursor: default; }
+.rb-pf-src:disabled { opacity: 0.3; cursor: default; }
+.rb-pf-logo { display: flex; flex: none; width: 14px; height: 14px; }
+.rb-pf-logo svg { display: block; width: 100%; height: 100%; }
+
+.rb-pf-x {
+  display: flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: #aeb3ba; cursor: pointer;
+}
+.rb-pf-x:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.rb-pf-x svg { display: block; width: 16px; height: 16px; }
+
+.rb-pf-text {
+  display: block; width: 100%; height: 124px; min-height: 64px; margin: 0; padding: 10px 12px; resize: vertical;
+  border: 1px solid transparent; border-radius: 8px; outline: none; background: #2a2d31; color: #f7f7f8;
+  font: inherit; font-size: 14px; line-height: 20px; white-space: pre-wrap; overflow: auto;
+}
+.rb-pf-text:focus { border-color: rgba(0, 132, 221, 0.7); }
+
+.rb-pf-foot { display: flex; justify-content: flex-end; margin-top: 10px; }
+.rb-pf-copy {
+  min-width: 96px; height: 32px; padding: 0 16px; border: 0; border-radius: 6px; background: #0084dd;
+  font-size: 14px; font-weight: 600; line-height: 32px; color: #fff; cursor: pointer;
+}
+.rb-pf-copy:hover { background: #1a93e6; }
+.rb-pf-copy[data-state="ok"] { background: #2f9e55; }
+.rb-pf-copy[data-state="failed"] { background: #b3261e; }
+.rb-pf-src:focus-visible, .rb-pf-x:focus-visible, .rb-pf-copy:focus-visible { outline: 2px solid rgba(0, 132, 221, 0.7); outline-offset: 2px; }
+
+/* the settings' switch "Proof button" off (src/shared/settings.js puts rbx-proof in <html data-rb-off>): the button, its line and
+   the pop-up gone at once, before src/roblox/trades/proof.js's next pass takes them away */
+html[data-rb-off~="rbx-proof"] .rb-pf-btn,
+html[data-rb-off~="rbx-proof"] .rb-pf-row,
+html[data-rb-off~="rbx-proof"] .rb-pf { display: none !important; }

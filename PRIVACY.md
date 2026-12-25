@@ -33,6 +33,8 @@ All of this is in the extension's own storage on your computer:
   After you unblock someone, those numbers go after about 30 days; the address of their picture stays.
 - **Your trades,** so that each is read only once: both players' ids and names, the items and the Robux. The newest
   5,000, and up to 3,000 more read by the search.
+- **What the other players in your trades own,** as far as your trades go: which of the items they offered they still have (a day),
+  which items a player on Rolimon's calculator or ad creator marked Not For Trade, and who you lately sent trades to.
 - **Your trade ads,** removed ones too, so you can post them again: 3,000 for each account.
 - **Your Roblox id and the items you can trade,** for the alerts about your items.
 - **Players' values:** the last 400 players whose Roblox profile you opened, with the time, their value, their RAP and their total in

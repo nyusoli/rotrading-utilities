@@ -1,0 +1,45 @@
+/* The item tags (src/roblox/trades/item-tags.js): .rb-tg. */
+
+/* In detail. RoUtility's item status tags in the top left corner of each item's picture on Roblox's trade pages
+   (src/roblox/trades/item-tags.js). RoUtility's own drawings and colours: rare #5ab4f5, ultra rare gold rgb(246, 201,
+   69), projected amber #f59e0b; the value's status marks have theirs in the drawing. Clicks go through to the picture
+   (pointer-events: none). Everything under rb-tg-. */
+/* Nothing behind or around them, no backing and no shadow */
+.rb-tg {
+  position: absolute; z-index: 2; left: 6px; top: 6px; pointer-events: none;
+  display: flex; flex-direction: row; align-items: flex-start; gap: 2px; box-sizing: border-box; max-width: calc(100% - 12px);
+}
+.rb-tg-tag { display: inline-flex; align-items: center; flex: none; box-sizing: border-box; }
+.rb-tg-ic { display: inline-flex; flex: none; width: 18px; height: 18px; }
+.rb-tg-ic svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* the marks' colours (the gems, the triangle and the flame draw in currentColor) */
+.rb-tg-rare .rb-tg-ic { color: #5ab4f5; }
+.rb-tg-ultra .rb-tg-ic { color: #f6c945; }
+.rb-tg-proj .rb-tg-ic { color: #f59e0b; }
+.rb-tg-hyped .rb-tg-ic { color: #ff6b3d; }
+
+/* a chosen item's card on the send page (Roblox's tick top right): onto a second line before the tick
+   (src/roblox/trades/item-tags.js measures the room left of it) */
+.rb-tg-ticked { flex-wrap: wrap; }
+/* small pictures (the preview's, the send page's chosen items'): smaller, closer to the corner, onto a second line when
+   they don't fit on one */
+.rb-tg-mini { left: 3px; top: 3px; gap: 1px; max-width: calc(100% - 6px); flex-wrap: wrap; }
+.rb-tg-mini .rb-tg-ic { width: 12px; height: 12px; }
+/* (the send page's chosen item's picture: its corner ours to place in) */
+.rb-tg-host { position: relative; }
+
+/* a tag's name while the mouse is on it: the preview's surface and type (src/roblox/trades/trade-preview.css), small */
+.rb-tg-tip {
+  position: fixed; z-index: 10001; left: 0; top: 0; pointer-events: none; box-sizing: border-box;
+  padding: 4px 8px; border-radius: 6px;
+  background: var(--color-surface-100, #191a1f); border: 1px solid var(--color-stroke-default, rgba(208, 217, 251, 0.12));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); color: var(--color-content-emphasis, #f7f7f8);
+  font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; letter-spacing: normal;
+}
+.rb-tg-tip[hidden] { display: none !important; }
+
+/* the settings' switch "RoUtility's item tags" off (src/shared/settings.js puts rbx-tags in <html data-rb-off>): none shown at
+   once, before src/roblox/trades/item-tags.js's next pass takes them away */
+html[data-rb-off~="rbx-tags"] .rb-tg-tag,
+html[data-rb-off~="rbx-tags"] .rb-tg-tip { display: none !important; }

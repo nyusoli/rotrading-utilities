@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "RoTrading Utilities",
-  "version": "1.33.4",
+  "version": "1.33.5",
   "description": "Ad bot warnings, a Block button and a blocked list for Rolimon's trade ads, plus values and win or loss on Roblox trades.",
   "permissions": [
     "storage",
@@ -15,10 +15,10 @@
     "https://trades.roblox.com/*"
   ],
   "background": {
-    "service_worker": "src/pi.js"
+    "service_worker": "src/background/service-worker.js"
   },
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "src/popup/popup.html",
     "default_title": "RoTrading Utilities",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -37,34 +37,34 @@
         "https://www.rolimons.com/*"
       ],
       "js": [
-        "src/edition.js",
-        "src/agree.js",
-        "src/settings.js",
-        "src/selectors.js",
-        "src/logos.js",
-        "src/account.js",
-        "src/store.js",
-        "src/look.js",
-        "src/marks.js",
-        "src/markui.js",
-        "src/blockstats.js",
-        "src/ads.js",
-        "src/filter.js",
-        "src/robux.js",
-        "src/dupes.js",
-        "src/history.js",
-        "src/usd.js",
-        "src/values.js",
-        "src/usdchart.js",
-        "src/itempage.js",
-        "src/blockcsv.js",
-        "src/list.js",
-        "src/nft.js",
-        "src/main.js"
+        "src/shared/edition.js",
+        "src/agree/gate.js",
+        "src/shared/settings.js",
+        "src/rolimons/selectors.js",
+        "src/shared/logos.js",
+        "src/rolimons/account.js",
+        "src/rolimons/blocked-list/blocked-store.js",
+        "src/rolimons/look.js",
+        "src/rolimons/trade-ads/bot-marks.js",
+        "src/rolimons/trade-ads/bot-marks-ui.js",
+        "src/rolimons/blocked-list/blocked-stats.js",
+        "src/rolimons/trade-ads/ad-buttons.js",
+        "src/rolimons/trade-ads/show-blocked.js",
+        "src/rolimons/trade-ads/robux-filter.js",
+        "src/rolimons/trade-ads/duplicates.js",
+        "src/rolimons/trade-ads/ad-history.js",
+        "src/rolimons/values/usd.js",
+        "src/rolimons/values/values-switch.js",
+        "src/rolimons/values/usd-chart.js",
+        "src/rolimons/items/item-page.js",
+        "src/rolimons/blocked-list/blocked-csv.js",
+        "src/rolimons/blocked-list/blocked-window.js",
+        "src/rolimons/items/not-for-trade.js",
+        "src/rolimons/start.js"
       ],
       "css": [
-        "src/content.css",
-        "src/itempage.css"
+        "src/rolimons/rolimons.css",
+        "src/rolimons/items/item-page.css"
       ],
       "run_at": "document_start"
     },
@@ -73,9 +73,9 @@
         "https://www.rolimons.com/*"
       ],
       "js": [
-        "src/page-world.js",
-        "src/page-repost.js",
-        "src/page-usdchart.js"
+        "src/rolimons/page-world/page-ads-and-values.js",
+        "src/rolimons/page-world/page-repost.js",
+        "src/rolimons/page-world/page-usd-chart.js"
       ],
       "run_at": "document_start",
       "world": "MAIN"
@@ -88,35 +88,35 @@
         "https://www.roblox.com/*/users/*/trade*"
       ],
       "js": [
-        "src/edition.js",
-        "src/agree.js",
-        "src/settings.js",
-        "src/logos.js",
-        "src/roblox-compat.js",
-        "src/roblox-trades.js",
-        "src/roblox-tradeinfo.js",
-        "src/roblox-list.js",
-        "src/roblox-quick.js",
-        "src/roblox-tradefilter.js",
-        "src/roblox-owned.js",
-        "src/roblox-preview.js",
-        "src/roblox-search.js",
-        "src/roblox-proof.js",
-        "src/roblox-tags.js",
-        "src/roblox-repeat.js",
-        "src/roblox-notify-page.js"
+        "src/shared/edition.js",
+        "src/agree/gate.js",
+        "src/shared/settings.js",
+        "src/shared/logos.js",
+        "src/roblox/other-extensions.js",
+        "src/roblox/trades/trade-values.js",
+        "src/roblox/trades/trade-reader.js",
+        "src/roblox/trades/trades-list.js",
+        "src/roblox/trades/quick-reads.js",
+        "src/roblox/trades/trade-search.js",
+        "src/roblox/trades/not-owned.js",
+        "src/roblox/trades/trade-preview.js",
+        "src/roblox/send-trade/inventory-search.js",
+        "src/roblox/trades/proof.js",
+        "src/roblox/trades/item-tags.js",
+        "src/roblox/send-trade/already-traded.js",
+        "src/roblox/trades/own-answers.js"
       ],
       "css": [
-        "src/roblox.css",
-        "src/roblox-list.css",
-        "src/roblox-tradefilter.css",
-        "src/roblox-owned.css",
-        "src/roblox-preview.css",
-        "src/roblox-search.css",
-        "src/roblox-proof.css",
-        "src/roblox-tags.css",
-        "src/roblox-repeat.css",
-        "src/roblox-compat.css"
+        "src/roblox/trades/trade-values.css",
+        "src/roblox/trades/trades-list.css",
+        "src/roblox/trades/trade-search.css",
+        "src/roblox/trades/not-owned.css",
+        "src/roblox/trades/trade-preview.css",
+        "src/roblox/send-trade/inventory-search.css",
+        "src/roblox/trades/proof.css",
+        "src/roblox/trades/item-tags.css",
+        "src/roblox/send-trade/already-traded.css",
+        "src/roblox/other-extensions.css"
       ],
       "run_at": "document_start"
     },
@@ -128,7 +128,7 @@
         "https://www.roblox.com/*/users/*/trade*"
       ],
       "js": [
-        "src/roblox-data.js"
+        "src/roblox/page-world/page-trade-data.js"
       ],
       "run_at": "document_start",
       "world": "MAIN"
@@ -139,15 +139,15 @@
         "https://www.roblox.com/*/users/*/profile*"
       ],
       "js": [
-        "src/edition.js",
-        "src/agree.js",
-        "src/settings.js",
-        "src/logos.js",
-        "src/roblox-profile.js"
+        "src/shared/edition.js",
+        "src/agree/gate.js",
+        "src/shared/settings.js",
+        "src/shared/logos.js",
+        "src/roblox/pages/roblox-profile.js"
       ],
       "css": [
-        "src/roblox-profile.css",
-        "src/roblox-compat.css"
+        "src/roblox/pages/roblox-profile.css",
+        "src/roblox/other-extensions.css"
       ]
     },
     {
@@ -158,16 +158,16 @@
         "https://www.roblox.com/*/bundles/*"
       ],
       "js": [
-        "src/edition.js",
-        "src/agree.js",
-        "src/settings.js",
-        "src/logos.js",
-        "src/roblox-compat.js",
-        "src/roblox-item.js"
+        "src/shared/edition.js",
+        "src/agree/gate.js",
+        "src/shared/settings.js",
+        "src/shared/logos.js",
+        "src/roblox/other-extensions.js",
+        "src/roblox/pages/roblox-item.js"
       ],
       "css": [
-        "src/roblox-item.css",
-        "src/roblox-compat.css"
+        "src/roblox/pages/roblox-item.css",
+        "src/roblox/other-extensions.css"
       ]
     }
   ],

@@ -60,22 +60,40 @@ From GitHub (until it's in the Chrome Web Store):
 4. A page opens that says what the extension reads, keeps and sends. It does nothing until you click **Agree and start**.
 5. Open rolimons.com/trades or roblox.com/trades, or reload them if they're open.
 
-**Updating:** replace the folder's files with the new ones, then click the round arrow on the extension's card in
-chrome://extensions. Don't remove the extension to update it: removing it deletes your blocked list and settings on that
+**Updating:** in the folder you installed it from, delete the old files and put the new ones in their place, then click the round
+arrow on the extension's card in chrome://extensions. Keep that same folder where it is, and don't remove the extension: moving
+the one or removing the other deletes your blocked list and settings on that
 computer (export the blocked list first if you do).
 
 ## Check it yourself
 
-You don't have to take our word for any of this. All of the code is here, and none of it is hidden or scrambled. Read it,
+You don't have to take our word for any of this. All of the extension's code is here, and none of it is hidden or scrambled (our
+server's isn't: below is all it's ever sent). Read it,
 or give the folder to any AI agent and ask, for example:
 
 > Read every file of this browser extension. Can it read my cookies or passwords, send my data anywhere its README doesn't
 > list, run code from the internet, or change anything on my account without my click? Show me the lines.
 
-Good places to start: `manifest.json` (its permissions and the sites it runs on), `src/agree.js` (nothing runs before you
-agree), and `src/pi.js`, `src/roblox-bg.js`, `src/roblox-notify.js` and `src/alerts.js` (what the background asks for).
+Good places to start: `manifest.json` (its permissions and the sites it runs on), `src/agree/gate.js` (nothing runs before you
+agree), and the five files in `src/background/` (what it asks for when no page is open).
 
 Found a problem? Please tell us before you post about it, so it can be fixed first: the contact is at the end.
+
+## The code
+
+Plain JavaScript and CSS, with no build step and no dependencies. Every file starts by saying what it does.
+
+| Folder | What's in it |
+| --- | --- |
+| `src/rolimons/` | everything on Rolimon's: `trade-ads/` (Block, bot warnings, filters, Ad history), `blocked-list/`, `values/`, `items/` |
+| `src/roblox/` | everything on Roblox: `trades/`, `send-trade/`, `pages/` (profiles and items) |
+| `src/background/` | the reads a page can't do, trade notifications and alerts |
+| `src/popup/` | the settings |
+| `src/agree/` | the first screen, and the gate that keeps everything off until you agree |
+| `src/shared/` | the list of settings, and the logos |
+
+**[ARCHITECTURE.md](ARCHITECTURE.md)** is the guide for developers: what each file does, where to find a feature, how the
+files work together, what's stored, and how to change something.
 
 ## Your account and your data
 
@@ -103,7 +121,7 @@ it belongs to:
   "too many" no tab asks for a while);
 - rolimons.com: your own ads (Ad history), read inside Rolimon's own page.
 
-**Changes to your account, only on your own click** (a script's click is never taken for yours):
+**Changes to your account, only on your own click** (our buttons never take a script's click for yours):
 
 - **Decline / Cancel** a trade from Roblox's trades list: two clicks.
 - **Remove** one of your Rolimon's ads: Rolimon's own "Remove this trade ad?" asks first.

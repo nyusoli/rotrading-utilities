@@ -1,0 +1,248 @@
+/* Values in Roblox's trade window and on the send page (src/roblox/trades/trade-values.js): .rb-rx. */
+
+/* In detail. Values on Roblox's own trade pages (src/roblox/trades/trade-values.js). USD in the extension's USD gold
+   (src/rolimons/rolimons.css), with RoUtility's R in their blue. Robux icons by our numbers in Roblox's white one.
+   Everything is under rb-rx- classes. */
+
+/* the logos, Roblox's RAP icon's size */
+.rb-rx-ic { display: inline-flex; flex: none; width: 16px; height: 16px; }
+.rb-rx-ic svg { width: 100%; height: 100%; display: block; }
+.rb-rx-ic-roli { color: #178bd7; }
+.rb-rx-ic-rt, .rb-rx-ic-usd { color: #0f9fff; }
+.rb-rx-gold { color: #e0c474; }
+.rb-rx-link { display: inline-flex; flex: none; width: 14px; height: 14px; color: inherit; opacity: 0.85; margin-left: 4px; }
+.rb-rx-link:hover { opacity: 1; color: inherit; }
+.rb-rx-link svg { width: 100%; height: 100%; display: block; }
+.rb-rx-link[hidden] { display: none; }
+
+/* a card's Value and USD, under Roblox's RAP line (.item-card-price: its type and spacing). */
+.rb-rx-lines .rb-rx-line {
+  display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden;
+  font-size: 16px; line-height: 19px; font-weight: 600; color: var(--color-content-emphasis, #f7f7f8);
+}
+.rb-rx-lines .rb-rx-line[hidden] { display: none; }
+.rb-rx-lines .rb-rx-num { overflow: hidden; text-overflow: ellipsis; }
+/* Roblox's cards are 240 px tall (.dark-theme .item-card, the li and the card in it), room for a two-line name, the
+   RAP and one line more: with the USD line too (and a two-line name: 243 px measured) 9 px taller; the send page's
+   inventory pulls each card 20 px up into the next row (#trades-container .trade-request-window .item-cards-stackable
+   .item-card { margin-bottom: -20px }, its list clipping the last row): not ours */
+li.trade-item-card.rb-rx-l2, li.trade-item-card.rb-rx-l2 .item-card { height: 249px; margin-bottom: 0 !important; }
+li.trade-item-card.rb-rx-l1, li.trade-item-card.rb-rx-l1 .item-card { margin-bottom: 0 !important; } /* (USD off: one line, 240 px is room enough) */
+
+/* Roblox's RAP line on those cards as our Value line under it: the caption's type at 16 / 19 px, 600, white, its icon in
+   our logos' 16 px column (Roblox's own: grey, weight 500, no gap; the economy icons' box is 20 px, its margins below),
+   the number 4 px after it as theirs are */
+li.trade-item-card.rb-rx-l1 .item-card-price, li.trade-item-card.rb-rx-l2 .item-card-price {
+  display: flex; align-items: center; gap: 4px; height: 19px; margin-top: 0; padding: 0; white-space: nowrap; overflow: hidden;
+  font: inherit; font-size: 16px; line-height: 19px; font-weight: 600; letter-spacing: inherit; text-transform: none;
+  color: var(--color-content-emphasis, #f7f7f8);
+}
+li.trade-item-card.rb-rx-l1 .item-card-price > .text-robux-tile, li.trade-item-card.rb-rx-l2 .item-card-price > .text-robux-tile {
+  min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; font: inherit; letter-spacing: inherit; color: inherit;
+}
+li.trade-item-card.rb-rx-l1 .item-card-price > .icon-robux-16x16, li.trade-item-card.rb-rx-l2 .item-card-price > .icon-robux-16x16 { flex: none; margin: 0; }
+
+/* Roblox's white Robux icon, read from its own stylesheets by robuxWhite in src/roblox/trades/trade-values.js:
+   --rb-rx-rw-*. rb-rx-rw: its box read, each icon's margins from it (a 20 px box: -2 px all round), so it takes 16 px;
+   rb-rx-rw-dark: the dark theme, the white picture (the light theme keeps Roblox's). The icons: the cards' RAP, the
+   totals', the send page's rows', and Roblox's Robux lines over our totals */
+html.rb-rx-rw li.trade-item-card.rb-rx-l1 .item-card-price > .icon-robux-16x16,
+html.rb-rx-rw li.trade-item-card.rb-rx-l2 .item-card-price > .icon-robux-16x16,
+html.rb-rx-rw .rb-rx-row .rb-rx-rap > .icon-robux-16x16 {
+  width: var(--rb-rx-rw-w); height: var(--rb-rx-rw-h); margin: var(--rb-rx-rw-my) var(--rb-rx-rw-mx);
+}
+html.rb-rx-rw-dark li.trade-item-card.rb-rx-l1 .item-card-price > .icon-robux-16x16,
+html.rb-rx-rw-dark li.trade-item-card.rb-rx-l2 .item-card-price > .icon-robux-16x16,
+html.rb-rx-rw-dark .rb-rx-tot-rap > .icon-robux-16x16,
+html.rb-rx-rw-dark .rb-rx-row .rb-rx-rap > .icon-robux-16x16,
+html.rb-rx-rw-dark:not([data-rb-off~="rbx-totals"]) .trade-list-detail-offer .robux-line:not(.rb-rx-total) .robux-line-amount > [class*="icon-robux"],
+html.rb-rx-rw-dark:not([data-rb-off~="rbx-totals"]) .trade-request-window-offer .robux-line:not(.rb-rx-total) .robux-line-amount > [class*="icon-robux"] {
+  background-image: var(--rb-rx-rw-img); background-position: var(--rb-rx-rw-pos); background-size: var(--rb-rx-rw-size);
+}
+
+/* "Total Value:": Roblox's number hidden for RAP, Value and USD under each other */
+.robux-line.rb-rx-total { display: flow-root; }
+.robux-line.rb-rx-total > .robux-line-amount { display: none; }
+.robux-line.rb-rx-total > .text-lead { line-height: 26px; }
+/* (two columns, the block still on the right: the rows' icons in the first, each from its left edge, their numbers in
+   the second, each from its left, as on the item cards. Each row is a box of its own, its two cells the block's columns
+   (subgrid), "before tax" too) */
+.rb-rx-totals { float: right; display: grid; grid-template-columns: auto auto; column-gap: 6px; justify-items: start; }
+.rb-rx-tot {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; justify-items: start;
+  font-size: 20px; line-height: 24px; font-weight: 700; color: var(--color-content-emphasis, #f7f7f8); white-space: nowrap;
+}
+.rb-rx-tot[hidden] { display: none; }
+/* (their Robux before Roblox's fee, in small under their totals) */
+.rb-rx-tot-pre { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--color-content-muted, #bdbebe); white-space: nowrap; }
+.rb-rx-tot-pre[hidden] { display: none; }
+.rb-rx-tot .rb-rx-ic { width: 18px; height: 18px; }
+/* (each icon's box as wide as what's drawn, so the three start together on their ink and end as far from their numbers:
+   Rolimon's logo leaves 9.62 of its 64 units blank each side, 2.7 px at 18 px; RoUtility's R 4.03, 1.13 px; Roblox's
+   Robux icon about 1 px of the 16 px it takes, measured drawn 8 times as big: the StyleGuide's round one 0.8 px, the
+   economy icons' white hexagon 3.1 and 2.9 px of its 20 px box, which its margins of -2 px make 16) */
+.rb-rx-tot .rb-rx-ic-roli { margin: 0 -2.7px; }
+.rb-rx-tot .rb-rx-ic-rt, .rb-rx-tot .rb-rx-ic-usd { margin: 0 -1.13px; }
+.rb-rx-tot .rb-rx-ic-rt, .rb-rx-tot .rb-rx-ic-usd { margin-left: 0; }
+.rb-rx-tot .rb-rx-ic-roli { margin-left: -2.4px; }
+.rb-rx-tot-rap .icon-robux-16x16 { margin: 0 -0.8px; }
+html.rb-rx-rw .rb-rx-tot-rap > .icon-robux-16x16 {
+  width: var(--rb-rx-rw-w); height: var(--rb-rx-rw-h); margin: var(--rb-rx-rw-my) calc(var(--rb-rx-rw-mx) - 1px);
+}
+
+/* the differences: their words at 20 px, the totals' size; the bars 6 px apart and 6 px under the totals, close:
+   Roblox's total line over them ends in 9 px of padding, the margin takes 3 of it back */
+.rb-rx-diffs { clear: both; margin: -3px 0 0; }
+/* (every row of bars one height: words too long for a pair's bar put their percentage under the amount, and the USD bar
+   under them grows to match; nothing changes while every bar's words are on one line) */
+.rb-rx-diff-row { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-auto-rows: 1fr; gap: 6px; }
+.rb-rx-look-0 .rb-rx-diff-row { grid-template-columns: 1fr 1fr; }
+.rb-rx-look-3 .rb-rx-diff-row { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.rb-rx-look-3 .rb-rx-diff-rap, .rb-rx-look-3 .rb-rx-diff-val { grid-column: span 2; }
+.rb-rx-look-3 .rb-rx-diff-usd { grid-column: 2 / span 2; }
+.rb-rx-look-0.rb-rx-lone .rb-rx-diff-row { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.rb-rx-look-0.rb-rx-lone .rb-rx-diff:not([hidden]), .rb-rx-look-3.rb-rx-lone .rb-rx-diff:not([hidden]) { grid-column: 2 / span 2; }
+.rb-rx-diff {
+  /* (0.1em more on the right: the words start with a sign and end with ")", whose sides leave the drawn words ~0.05em
+     right of the box's middle) */
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 32px;
+  padding: 4px calc(8px + 0.1em) 4px 8px;
+  box-sizing: border-box; background: #2d2f30; color: var(--color-content-emphasis, #f7f7f8); font-size: 20px; font-weight: 500;
+}
+.rb-rx-diff[hidden] { display: none; }
+/* (the words on the arrow's middle and the bar's, whatever the font: their box cut to what the font says its capitals
+   and digits take, from their top down to the line they stand on (text-box), so the bar centres what's drawn. Every bar
+   the same 32 px: nothing in one is taller. Without text-box (a browser from before 2025), round 3's: 0.05em up, Builder
+   Sans' measure) */
+.rb-rx-diff-text { position: relative; top: -0.05em; min-width: 0; text-align: center; line-height: 24px; }
+@supports (text-box: trim-both cap alphabetic) {
+  .rb-rx-diff-text { top: 0; text-box: trim-both cap alphabetic; }
+}
+.rb-rx-diff-amt, .rb-rx-diff-pct { white-space: nowrap; }
+.rb-rx-diff-pct[hidden] { display: none; }
+.rb-rx-arrow { display: inline-flex; flex: none; width: 21px; height: 21px; } /* (as the words grew: 18 px at 17) */
+.rb-rx-arrow[hidden] { display: none; }
+.rb-rx-arrow svg { width: 100%; height: 100%; display: block; }
+.rb-rx-diff[data-way="up"] .rb-rx-arrow { color: #47d756; }
+.rb-rx-diff[data-way="down"] .rb-rx-arrow { color: #e0123d; }
+.light-theme .rb-rx-diff { background: #e3e4e6; }
+/* where the bars' box is narrow (the send page's offers, a phone, the trade window in a narrow window): one bar a line,
+   the words their full size; from 550 px the pair's bars, (550 - 6) / 2 = 272 px each, held the longest words on one
+   line. Since the percentages went to a tenth and the USD to the cent the longest need 289 px, the trade window's own
+   278: words too long for a pair's bar put their percentage under the amount */
+.rb-rx-diffs { container-type: inline-size; }
+@container (max-width: 550px) {
+  .rb-rx-diffs .rb-rx-diff-row { grid-template-columns: 1fr; gap: 6px; }
+  .rb-rx-diffs .rb-rx-diff { grid-column: auto; }
+  /* (a lone bar too: over the rules above for the wide layout) */
+  .rb-rx-diffs.rb-rx-lone .rb-rx-diff-row { grid-template-columns: 1fr; }
+  .rb-rx-diffs.rb-rx-lone .rb-rx-diff:not([hidden]) { grid-column: auto; }
+}
+
+/* "@username ↗" after "Trade with <name>" */
+.rb-rx-at { display: inline-flex; align-items: center; margin-left: 0.3em; color: var(--color-content-default, #bcbec7); }
+.rb-rx-at .rb-rx-link { width: 0.8em; height: 0.8em; margin-left: 0; color: var(--color-content-emphasis, #f7f7f8); }
+.rb-rx-at .rb-rx-at-name[hidden] { display: none; }
+/* (Roblox's heading has the @username itself: only the ↗, as far from it as from ours) */
+.rb-rx-at.rb-rx-at-own { margin-left: 0; }
+
+/* "Send" in a closed trade's own row */
+.rb-rx-own-buttons { margin-top: 4px; }
+/* the buttons' row (Roblox's, or that one) drawn up beside the last side's totals, by as much as src/roblox/trades/trade-values.js's
+   liftButtons() measured (--rb-rx-lift), and that much off the space under it, so the gap it leaves goes too */
+.trade-buttons.rb-rx-up { position: relative; top: calc(-1 * var(--rb-rx-lift, 0px)); margin-bottom: calc(-1 * var(--rb-rx-lift, 0px)); }
+
+/* the sparkle button: a link to the copy's page on Rolimon's */
+li.trade-item-card .limited-icon-container.rb-rx-spark { cursor: pointer; }
+:where(html[data-rb-agreed]) li.trade-item-card .limited-icon-container:hover > .limited-number-container { display: inline-flex; }
+
+/* the send page's chosen items: RAP, Value and USD on one line under the name, in place of Roblox's RAP line */
+.trade-request-item.rb-rx-row-on > .item-value { display: none; }
+/* (Roblox's rows are 70 px tall: where the column is too narrow for the line, the row grows and USD goes under) */
+#trades-container .trade-request-window .trade-request-item.rb-rx-row-on,
+.trades-container .trade-request-window .trade-request-item.rb-rx-row-on { height: auto; min-height: 70px; }
+.rb-rx-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; white-space: nowrap; padding-right: 38px; margin-top: 1px; font-size: 14px; line-height: 18px; }
+.rb-rx-row .rb-rx-line { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; color: var(--color-content-emphasis, #f7f7f8); }
+.rb-rx-row .rb-rx-line[hidden] { display: none; }
+.rb-rx-row .rb-rx-ic { width: 14px; height: 14px; }
+.rb-rx-row .rb-rx-link { display: none; } /* (no room: the card in the inventory has it) */
+
+/* the Send offer pop-up: what you give and get, the warning and the tick box */
+.rb-rx-sum { margin-top: 16px; padding: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); }
+.rb-rx-sum-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rb-rx-sum-side { padding: 10px 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+.rb-rx-sum-head { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; margin-bottom: 6px; }
+.rb-rx-sum-row { display: flex; justify-content: space-between; font-size: 14px; line-height: 22px; }
+.rb-rx-sum-row[hidden] { display: none; }
+.rb-rx-sum-row .rb-rx-num { font-weight: 600; }
+.rb-rx-warn { margin-top: 10px; padding: 8px 12px; border-radius: 6px; font-size: 14px; color: #ff8a8a; background: rgba(224, 18, 61, 0.16); border: 1px solid rgba(224, 18, 61, 0.45); }
+.rb-rx-warn[hidden] { display: none; }
+.rb-rx-review { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 14px; font-weight: 500; cursor: pointer; }
+.rb-rx-review[hidden] { display: none; }
+.rb-rx-review input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
+.rb-rx-review.rb-rx-flash { animation: rb-rx-flash 0.6s ease 2; }
+@keyframes rb-rx-flash { 50% { color: #ff8a8a; } }
+button.rb-rx-gated { opacity: 0.5; cursor: not-allowed; }
+.light-theme .rb-rx-sum, .light-theme .rb-rx-sum-side { background: rgba(0, 0, 0, 0.03); border-color: rgba(0, 0, 0, 0.1); }
+.light-theme .rb-rx-warn { color: #c0102f; }
+/* Hidden, never removed: src/roblox/trades/trade-values.js and src/roblox/send-trade/already-traded.js know the pop-up
+   by it */
+:where(html[data-rb-agreed]) body:has(.trade-request-window) [role="dialog"]:has(.text-content-emphasis) :is(.text-footer, .padding-top-medium:has(> .text-footer:only-child)) { display: none; }
+
+/* --- the trade window's totals --- */
+/* their before-tax line under their totals: the values' logo, then "242,480 before tax" (src/roblox/trades/trade-values.js totals()),
+   in the totals' two columns (the logo under theirs, the words where their numbers start); the logo at the
+   line's 12 px, Rolimon's 1.8 px blank sides (9.62 of its 64 units) taken off, as the Value total's */
+.rb-rx-tot-pre:not([hidden]) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; justify-items: start; }
+.rb-rx-tot-pre > .rb-rx-ic { width: 12px; height: 12px; }
+.rb-rx-tot-pre > .rb-rx-ic-roli { margin: 0 -1.8px; }
+.rb-rx-tot-pre > .rb-rx-ic-rt { margin: 0 -0.76px 0 0; } /* (RoUtility's R: 0.76 px blank on its right at 12 px; its left
+   edge on the column's, round 4, as above) */
+/* the send page's chosen items: the USD's ↗ shown (the Value's stays hidden for room: above) */
+.rb-rx-row .rb-rx-usd > .rb-rx-link:not([hidden]) { display: inline-flex; }
+/* --- round 4 --- */
+/* each ↗ close after its number: 1.5 px after the number's box, its line's gap taken back. */
+.rb-rx-lines .rb-rx-line > a.rb-rx-link { margin-left: -2.5px; } /* (the line's gap: 4 px) */
+.rb-rx-row .rb-rx-line > a.rb-rx-link { margin-left: -1.5px; } /* (the row's: 3 px) */
+/* a hidden ↗ stays hidden in Roblox's item cards: their lists' .hlist .list-item a { display: block } (0,2,1) beats
+   .rb-rx-link[hidden] (0,2,0), measured: the USD's ↗ of an item without a USD was drawn after its "-" */
+.rb-rx-line > a.rb-rx-link[hidden] { display: none; }
+
+/* --- the serials' button (src/roblox/trades/trade-values.js serialsButton) --- */
+/* hidden: each pill on the trade window's cards down to its sparkle, as Roblox draws a limited without a serial; its
+   invisible copy on top of it too (Roblox's hover target), so what's pointed at is the sparkle alone. Over the rule
+   above that keeps the serial under the pointer. The send page's inventory and the list's preview keep theirs */
+html.rb-rx-no-serials .trades-list-detail li.trade-item-card .limited-icon-container .limited-number-container { display: none; }
+/* Roblox's "Expires on 12/23/2026" with the button at its end, the line as tall as before; a closed trade's line of our
+   own, as tall, where that line would be */
+.rb-rx-ser-line { display: flex; align-items: center; }
+.rb-rx-ser-row { display: flex; align-items: center; height: 20px; }
+.rb-rx-ser {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; position: relative;
+  margin: -3px 0 -3px 10px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600;
+  line-height: 20px; letter-spacing: normal; text-transform: none; color: var(--color-content-emphasis, #f7f7f8);
+  white-space: nowrap; cursor: pointer;
+}
+.rb-rx-ser-row > .rb-rx-ser { margin-left: 0; }
+.rb-rx-ser:focus-visible { outline: 2px solid rgba(0, 132, 221, 0.7); outline-offset: 2px; }
+/* (the cards' own pill, Roblox's: its grey, the sparkle, "#"; the sparkle alone while they're hidden; 24 px.) */
+.rb-rx-ser-pill {
+  display: inline-flex; align-items: center; height: 24px; padding: 2px; box-sizing: border-box; border-radius: 12px; background: #494d5a;
+}
+.rb-rx-ser:hover > .rb-rx-ser-pill { background: #5b6070; }
+.rb-rx-ser-pill > .icon-shop-limited { display: block; flex: none; width: 20px; height: 20px; margin: 0; }
+.rb-rx-ser-hash { padding: 0 6px 0 3px; font-size: 13px; line-height: 20px; }
+.rb-rx-ser[aria-pressed="true"] .rb-rx-ser-hash { display: none; }
+
+/* The items RoUtility doesn't value, named at the top of the trade window and the send page's offers
+   (src/roblox/trades/trade-values.js, unvalued). */
+.rb-rx-unval { clear: both; display: flex; align-items: flex-start; gap: 6px; padding: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.rb-rx-unval > .rb-rx-unval-ic { width: 18px; height: 18px; margin-top: 2px; }
+.rb-rx-unval-1 { color: #ff5c60; }
+.rb-rx-unval-2, .rb-rx-unval-3 { color: #ffb02e; }
+.rb-rx-unval-4 { color: #fff; }
+.light-theme .rb-rx-unval-1 { color: #c9252d; }
+.light-theme .rb-rx-unval-2, .light-theme .rb-rx-unval-3 { color: #a35f00; }
+.light-theme .rb-rx-unval-4 { color: #1b1c1f; }
+.trade-request-window-offer > .rb-rx-unval { padding: 0 0 8px; }
+html[data-rb-off~="rbx-usd-missing"] .rb-rx-unval { display: none !important; }
