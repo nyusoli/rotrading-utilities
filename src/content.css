@@ -1,0 +1,597 @@
+/* Everything the extension adds to Rolimon's pages, in Rolimon's own look. */
+/* blocked players' ads: hidden, or faded while "Show blocked" is on */
+[data-ref="item"].rb-hidden { display: none !important; }
+[data-ref="item"].rb-faded { opacity: 0.45; transition: opacity 0.15s; }
+[data-ref="item"].rb-faded:hover { opacity: 0.85; }
+
+/* the small pill of "Details" and "Send Trade" (Rolimon's .trade_ad_page_link_button): Block / Unblock on each ad,
+   Undo in the message */
+.btn.rb-pill {
+  padding: 5px 10px;
+  line-height: 1.3em;
+  font-size: 13px;
+  font-weight: 400;
+  border-radius: 16px;
+}
+a.btn.rb-block-btn { margin-left: 8px; }
+/* "See ads" in Details' place (Details' own classes and its 8 px; Rolimon's Details is hidden, not removed) */
+a.btn.rb-see-ads { margin-left: 8px; }
+[data-ref="item"] a.rb-swapped { display: none !important; }
+a.btn.rb-block-btn.rb-red { background: rgb(238, 95, 91); border-color: rgb(238, 95, 91); color: rgb(247, 247, 247); }
+a.btn.rb-block-btn.rb-red:hover,
+a.btn.rb-block-btn.rb-red:focus,
+a.btn.rb-block-btn.rb-red:active { background: rgb(234, 61, 56); border-color: rgb(233, 50, 45); color: rgb(247, 247, 247); }
+a.btn.rb-block-btn.rb-green { background: rgb(98, 196, 98); border-color: rgb(98, 196, 98); color: rgb(247, 247, 247); }
+a.btn.rb-block-btn.rb-green:hover,
+a.btn.rb-block-btn.rb-green:focus,
+a.btn.rb-block-btn.rb-green:active { background: rgb(70, 186, 70); border-color: rgb(66, 177, 66); color: rgb(247, 247, 247); }
+a.btn.rb-block-btn.rb-logged-out { opacity: 0.6; }
+
+/* "Show blocked" in the filter box (Rolimon's own filter button); white while on, and so are Rolimon's own Value and
+   Request Tag Filter buttons while theirs are on (src/filter.js, lights) */
+button.btn.rb-filter-btn.rb-on,
+button.btn.rb-filter-btn.rb-on:hover,
+button.btn.rb-filter-btn.rb-on:focus,
+button.btn.trade_ads_filter_button.rb-on,
+button.btn.trade_ads_filter_button.rb-on:hover,
+button.btn.trade_ads_filter_button.rb-on:focus { background: #f7f7f7; border-color: #f7f7f7; color: #0084dd; }
+/* "Blocked: Shown" in Rolimon's row of filters that are on: its red × shows on hover, as on Rolimon's own; a click
+   anywhere on it turns Show blocked off (also on touch screens, which have no hover) */
+.rb-chip { padding-right: 32px; cursor: pointer; }
+.rb-chip:hover .filter-remove-button { display: block; }
+/* the Offer Robux Filter box (src/robux.js): Rolimon's own modal classes, shown by the extension */
+.modal.rb-robux-modal.rb-open { display: block; }
+.modal.rb-robux-modal .rb-robux-input { color: rgb(204, 204, 204); font-size: 1.2em; width: 190px; height: 32px; margin-top: 2px; background-color: rgb(27, 29, 32); }
+.modal.rb-robux-modal .rb-robux-input:focus { color: rgb(238, 238, 238); background-color: rgb(17, 17, 17); }
+
+/* the line over a page whose ads are all from blocked players (like Rolimon's "No trade ads found") */
+.rb-page-note {
+  margin: 0 0 12px;
+  padding: 20px 16px;
+  background: rgb(36, 38, 42);
+  color: #ddd;
+  text-align: center;
+  box-shadow: rgba(0, 0, 0, 0.15) 2px 2px 3px 2px;
+}
+
+/* "Blocked" in the top bar */
+.rb-nav-item .navbar_menu_item_inner { cursor: pointer; }
+.rb-nav-item .site_navbar_menu_icon_svg .rb-icon { width: 100%; height: 100%; display: block; }
+
+/* the Blocked users list (like Rolimon's item window) */
+html.rb-modal-open, html.rb-modal-open body { overflow: hidden; }
+.rb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100020;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 12px 24px;
+  background: rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+}
+.modal-content.rb-modal { width: 100%; max-width: 560px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45); }
+.modal-header.rb-modal-head { align-items: center; color: #ddd; padding: 0.75rem 1rem; background: linear-gradient(125deg, rgb(0, 109, 183), rgb(5, 37, 84)); }
+.rb-modal-sub { margin-left: 10px; color: rgba(221, 221, 221, 0.65); font-size: 14px; font-weight: 400; }
+.rb-search {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  background: rgb(27, 29, 32);
+  border: 0;
+  border-radius: 4px;
+  color: #ccc;
+  font-size: 16px;
+  outline: none;
+}
+.rb-search:focus { box-shadow: 0 0 0 2px rgba(0, 132, 221, 0.6); }
+/* the count, and Import and Export at its right (the small pill of Rolimon's Details, as Undo) */
+.rb-count-row { display: flex; align-items: center; gap: 8px; margin: 12px 0 8px; }
+.rb-count-row[hidden] { display: none; }
+.rb-count { flex: 1; min-height: 1.2em; color: #868e96; font-size: 13px; }
+.btn.rb-csv-btn[hidden] { display: none; }
+.rb-csv-btns { flex: none; display: flex; align-items: center; gap: 8px; }
+
+select.btn.rb-sort {
+  flex: none;
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f7f7f7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 9px 6px;
+  cursor: pointer;
+  text-align: left;
+}
+select.btn.rb-sort option { background: rgb(36, 38, 42); color: #ddd; }
+.rb-row-top { display: flex; align-items: center; min-width: 0; }
+.rb-row-top .rb-row-name { flex: 0 1 auto; min-width: 0; }
+.rb-marks.rb-list-marks { flex: none; }
+.rb-mark-bot .rb-mark-num { margin-left: 3px; font-size: 12.5px; font-weight: 600; line-height: 20px; }
+.rb-row-since { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* (one line: the rows stay 56 px) */
+.rb-row-since .rb-dot { color: #5c636a; }
+.rb-row-since .rb-word { font-weight: 600; }
+.rb-rows { display: flex; flex-direction: column; gap: 6px; }
+.rb-rows.rb-paged { min-height: 494px; } /* 8 rows of 56 and their gaps: the page buttons stay put on a short last page */
+.rb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+  background: rgb(36, 38, 42);
+  border-radius: 6px;
+  transition: opacity 0.18s;
+}
+.rb-row.rb-row-out { opacity: 0; }
+.rb-avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  background: rgb(28, 30, 34);
+  border-radius: 33%;
+  color: #63686f;
+}
+.rb-avatar img { display: block; width: 100%; height: 100%; }
+.rb-avatar .rb-icon { width: 26px; height: 26px; }
+.rb-row-words { flex: 1; min-width: 0; }
+.rb-row-name {
+  display: block;
+  line-height: 22px;
+  overflow: hidden;
+  color: #e9ecef;
+  font-size: 15px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rb-row-name:hover { color: #fff; }
+.rb-row-since { color: #868e96; font-size: 12px; line-height: 18px; }
+/* Unblock in the list: Rolimon's "Trade Ads" button of its player pages (its sizes are in the button's own style, as
+   Rolimon's are); the icon's box as Rolimon's .button_icon_svg */
+.btn.rb-unblock-btn { flex: none; align-items: center; }
+.rb-unblock-btn .button_icon_svg { color: rgb(247, 247, 247); width: 1.4em; margin-right: 5px; }
+.rb-unblock-btn .button_icon_svg svg { display: block; width: 100%; height: auto; }
+/* the page buttons: Rolimon's own (simple-pagination dark-theme, as under its trade ads), its rules repeated here for
+   pages that don't load them */
+.rb-pager.simple-pagination { display: block; overflow: hidden; padding: 0 5px 5px 0; margin: 12px 0 0; }
+.rb-pager ul { list-style: none; padding: 0; margin: 0; }
+.rb-pager li { list-style: none; padding: 0; margin: 0; float: left; }
+.rb-pager a,
+.rb-pager span {
+  float: left;
+  min-width: 33px;
+  margin: 0 5px 0 0;
+  padding: 0 8px;
+  background: rgb(58, 63, 68);
+  border: none;
+  border-radius: 3px;
+  box-shadow: rgba(0, 0, 0, 0.2) 0 1px 2px;
+  color: rgb(221, 221, 221);
+  font-size: 14.5px;
+  font-weight: normal;
+  line-height: 30px;
+  text-align: center;
+}
+.rb-pager span { cursor: pointer; }
+.rb-pager a:hover { text-decoration: none; background: rgb(30, 33, 36); }
+.rb-pager .current {
+  background: rgb(34, 34, 34);
+  box-shadow: rgba(255, 255, 255, 0.2) 0 1px 0, rgba(0, 0, 0, 0.1) 0 0 1px 1px inset;
+  color: #fff;
+  cursor: default;
+}
+.rb-pager .ellipse { background: none; border: none; border-radius: 0; box-shadow: none; font-weight: bold; cursor: default; }
+.rb-empty { padding: 28px 16px; background: rgb(36, 38, 42); border-radius: 6px; color: #ddd; text-align: center; }
+.rb-empty-title { margin-bottom: 6px; color: #e9ecef; font-weight: 600; }
+.rb-empty-text { font-size: 14px; }
+a.btn.rb-empty-button { width: 175px; margin-top: 16px; font-size: 17px; } /* (Create Ad's size: only the trade ads page sets it) */
+
+/* the message at the bottom right: Rolimon's own toast ("Trade ad removed!"); its place and the inline styles Rolimon's
+   gives it, repeated */
+.toast.rb-toast { position: fixed; right: 12px; bottom: 0; z-index: 100030; width: 350px; max-width: calc(100vw - 24px); margin-bottom: 12px; }
+.toast-header.rb-toast-head { background-color: #0084dd; }
+.rb-toast-title { color: #fff; font-size: 1.2em; font-weight: 500; }
+.close.rb-toast-close { color: #fff; }
+.toast-body.rb-toast-body { display: flex; align-items: center; gap: 12px; color: #ddd; font-size: 1.2em; }
+.rb-toast-body > span { flex: 1; }
+.rb-toast-body > .btn { flex: none; }
+
+.rb-marks { display: inline-flex; align-items: center; gap: 6px; height: 20px; margin-left: 8px; vertical-align: top; white-space: nowrap; }
+.rb-mark { display: inline-flex; align-items: center; cursor: default; outline: none; }
+.rb-mark:focus-visible { box-shadow: 0 0 0 2px rgba(0, 132, 221, 0.6); border-radius: 10px; }
+.rb-mark-bot { color: var(--rb-c); }
+.rb-mark-bot .rb-tri { display: block; flex: none; width: 16px; height: 16px; }
+.rb-mark-count {
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rb-c) 14%, transparent);
+  color: var(--rb-c);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.rb-mark-count.rb-mark-least, .rb-mark-count.rb-mark-wait { opacity: 0.5; }
+
+/* the marks' tooltip: Rolimon's own (Bootstrap's, as on its items), placed by markui.js */
+.tooltip.rb-tip { position: absolute; top: 0; left: 0; z-index: 100040; pointer-events: none; }
+.rb-tip .tooltip-inner { max-width: 300px; text-align: left; }
+.rb-tip-title { font-weight: 600; }
+
+/* ---- Ad History and Repost (src/history.js) ---- */
+/* your own ads in the lists: Repost by Rolimon's Remove, no Send Trade (its Details then last, with Send Trade's gap) */
+[data-ref="item"] a.rb-gone { display: none !important; }
+[data-ref="item"] .trade_ad_page_link_button.rb-own-last { margin-right: 16px; }
+[data-ref="item"] .btn.rb-repost-btn { margin-left: 8px; padding: 5px 8px; } /* (Details' own: 13 px, 5 x 8, round) */
+/* Remove on one of your ads' own page: its pills, in Rolimon's red (its .btn-danger) */
+.btn.rb-remove-btn { background-color: rgb(238, 95, 91); border-color: rgb(238, 95, 91); color: #fff; }
+.btn.rb-remove-btn:hover, .btn.rb-remove-btn:focus { background-color: rgb(234, 61, 56); border-color: rgb(233, 50, 45); color: #fff; }
+a.btn.btn-flat-light-blue-sm.rb-repost-btn { background: #1a8a4a; border-color: #1a8a4a; color: #f7f7f7; }
+a.btn.btn-flat-light-blue-sm.rb-repost-btn:hover,
+a.btn.btn-flat-light-blue-sm.rb-repost-btn:focus,
+a.btn.btn-flat-light-blue-sm.rb-repost-btn:active { background: #105c31; border-color: #105c31; color: #f7f7f7; }
+
+
+/* the Ad History tab */
+#rb-history-pane { min-height: 240px; }
+/* (below the search box, the main site's background: rgb(39, 43, 48), the page's own; the tab's grey is its buttons') */
+#rb-history-pane .rb-history-body { background-color: #272b30; margin: 16px -1rem 0; padding: 1px 1rem 0; }
+.rb-history-note { color: #aaa; font-size: 13px; margin-top: 10px; }
+.btn.rb-history-retry { margin-left: 6px; }
+.rb-history-empty { text-align: center; padding: 80px 16px; color: #aaa; font-size: 15px; }
+.rb-history-spinner { position: relative; min-height: 80px; }
+.rb-history-list { padding-top: 14px; }
+/* its cards: Rolimon's own trade ad card (src/history.js builds its markup, as Rolimon's trade ads pages do), with your
+   own ads' buttons there (Remove, Repost, Details: the rules above for the lists' ads) */
+.rb-history-list .rb-hist-cards { margin: 0 -1rem; } /* (the whole tab's width, as Rolimon's span their box) */
+.rb-hist-cards .btn.rb-repost-btn { margin-left: 8px; padding: 5px 8px; }
+.rb-hist-cards .rb-own-last { margin-right: 16px; }
+.rb-hist-cards { text-align: justify; font-size: 0.1px; }
+.rb-hist-cards::after { content: ""; display: inline-block; width: 100%; }
+.rb-hist-cards .rb-hist-card { display: inline-block; vertical-align: top; }
+.rb-hist-cards .rb-hist-card { position: relative; margin-top: 0px; font-size: 15px; }
+.rb-hist-cards .rb-hist-card ~ .rb-hist-card { margin-top: 28px; }
+.rb-hist-cards .rb-hist-card { width: calc(100%); }
+.rb-hist-cards { --reserved-trade-ad-cards: 0; --trade-ad-card-reserve-height: 245px; --trade-ad-card-reserve-margin: 28px; min-height: calc(var(--reserved-trade-ad-cards) * (var(--trade-ad-card-reserve-height) + var(--trade-ad-card-reserve-margin))); }
+@media (max-width: 529px) {
+  .rb-hist-cards { --trade-ad-card-reserve-height: 305px; }
+}
+.rb-hist-cards .rb-hist-card { min-height: var(--trade-ad-card-reserve-height); }
+.rb-hist-cards .trade_ad_header { background-color: rgb(28, 30, 34); }
+.rb-hist-cards .ad_creator_pfp { margin-top: 4px; height: 38px; width: 38px; border-radius: 1px; }
+@media (max-width: 529px) {
+  .rb-hist-cards .ad_creator_pfp { margin-left: 8px; margin-right: 3px; }
+  .rb-hist-cards .trade-ad-timestamp { margin-left: 0px; margin-right: 8px; }
+}
+@media (min-width: 530px) {
+  .rb-hist-cards .ad_creator_pfp { margin-left: 16px; margin-right: 4px; }
+  .rb-hist-cards .trade-ad-timestamp { margin-left: 0px; margin-right: 16px; }
+}
+.rb-hist-cards .ad_creator_name { text-overflow: ellipsis; color: rgb(233, 236, 239); }
+.rb-hist-cards .trade_ad_page_link_button { margin-left: 8px; padding-left: 8px; padding-right: 8px; line-height: 1.3em; font-size: 13px; font-weight: 400; border-radius: 16px; }
+.rb-hist-cards .send_trade_button { margin-left: 8px; padding-left: 8px; padding-right: 8px; line-height: 1.3em; font-size: 13px; font-weight: 400; border-radius: 16px; }
+@media (max-width: 529px) {
+  .rb-hist-cards .ad_side_left { width: 50%; margin-left: 4%; margin-right: 1%; }
+  .rb-hist-cards .ad_side_right { width: 50%; margin-left: 1%; margin-right: 4%; }
+}
+@media (min-width: 530px) {
+  .rb-hist-cards .ad_side_left { width: 50%; margin-left: 2%; margin-right: 1%; }
+  .rb-hist-cards .ad_side_right { width: 50%; margin-left: 1%; margin-right: 2%; }
+}
+.rb-hist-cards .ad_side_header { color: rgb(221, 221, 221); text-align: center; font-weight: 700; margin-top: 10px; margin-bottom: 10px; }
+.rb-hist-cards .ad_item_img { background-color: rgb(43, 47, 51); border-radius: 4px; }
+.rb-hist-cards .hover_pointer { cursor: pointer; }
+@media (max-width: 349px) {
+  .rb-hist-cards .ad_item_img { width: 17vw; height: 17vw; padding: 1px; }
+}
+@media (min-width: 350px) {
+  .rb-hist-cards .ad_item_img { width: 18vw; height: 18vw; padding: 2px; }
+}
+@media (min-width: 530px) {
+  .rb-hist-cards .ad_item_img { width: 9.5vw; height: 9.5vw; padding: 1px; }
+}
+@media (min-width: 577px) {
+  .rb-hist-cards .ad_item_img { width: 9.6vw; height: 9.6vw; padding: 1px; }
+}
+@media (min-width: 650px) {
+  .rb-hist-cards .ad_item_img { width: 9.7vw; height: 9.7vw; padding: 2px; }
+}
+@media (min-width: 750px) {
+  .rb-hist-cards .ad_item_img { width: 9.9vw; height: 9.9vw; padding: 3px; }
+}
+@media (min-width: 1050px) {
+  .rb-hist-cards .ad_item_img { width: 10.1vw; height: 10.1vw; padding: 3px; }
+}
+@media (min-width: 1200px) {
+  .rb-hist-cards .ad_item_img { width: 118px; height: 118px; padding: 3px; }
+}
+@media (max-width: 429px) {
+  .rb-hist-cards .ad_item_img_1 { margin-left: 0px; margin-top: 0px; }
+  .rb-hist-cards .ad_item_img_2 { margin-left: 5px; margin-top: 0px; }
+  .rb-hist-cards .ad_item_img_3 { margin-left: 0px; margin-top: 5px; }
+  .rb-hist-cards .ad_item_img_4 { margin-left: 5px; margin-top: 5px; }
+}
+@media (min-width: 430px) {
+  .rb-hist-cards .ad_item_img_1 { margin-left: 0px; margin-top: 0px; }
+  .rb-hist-cards .ad_item_img_2 { margin-left: 7px; margin-top: 0px; }
+  .rb-hist-cards .ad_item_img_3 { margin-left: 0px; margin-top: 7px; }
+  .rb-hist-cards .ad_item_img_4 { margin-left: 7px; margin-top: 7px; }
+}
+@media (min-width: 530px) {
+  .rb-hist-cards .ad_item_img_1 { margin-left: 0px; margin-top: 0px; }
+  .rb-hist-cards .ad_item_img_2 { margin-left: 6px; margin-top: 0px; }
+  .rb-hist-cards .ad_item_img_3 { margin-left: 6px; margin-top: 0px; }
+  .rb-hist-cards .ad_item_img_4 { margin-left: 6px; margin-top: 0px; }
+}
+@media (min-width: 750px) {
+  .rb-hist-cards .ad_item_img_1 { margin-left: 0px; margin-top: 0px; }
+  .rb-hist-cards .ad_item_img_2 { margin-left: 8px; margin-top: 0px; }
+  .rb-hist-cards .ad_item_img_3 { margin-left: 8px; margin-top: 0px; }
+  .rb-hist-cards .ad_item_img_4 { margin-left: 8px; margin-top: 0px; }
+}
+.rb-hist-cards .ad_side_details { margin: 6px 0px; display: grid; grid-template-columns: 1fr 1fr; gap: 0.1rem 0.4rem; }
+.rb-hist-cards .stat_title { font-size: 0.74em; line-height: 16px; margin-left: auto; margin-right: 0px; }
+.rb-hist-cards .ad_stat_svg_container { margin-left: auto; margin-right: 0px; width: 15px; line-height: 16px; color: rgb(221, 221, 221); }
+.rb-hist-cards .stat_value { font-size: 0.82em; line-height: 16px; color: rgb(91, 192, 222); font-weight: 700; }
+.rb-hist-cards .stat_rap { font-size: 0.82em; line-height: 16px; color: rgb(98, 196, 98); font-weight: 700; }
+.rb-hist-cards .stat_robux { font-size: 0.82em; line-height: 16px; font-weight: 700; color: rgb(221, 221, 221); }
+@media (min-width: 345px) {
+  .rb-hist-cards .ad_stat_svg_container { width: 15px; line-height: 14px; }
+  .rb-hist-cards .stat_title { font-size: 0.74em; line-height: 20px; }
+  .rb-hist-cards .stat_value { font-size: 0.82em; line-height: 18px; }
+  .rb-hist-cards .stat_rap { font-size: 0.82em; line-height: 18px; }
+  .rb-hist-cards .stat_robux { font-size: 0.82em; line-height: 18px; }
+}
+@media (min-width: 600px) {
+  .rb-hist-cards .ad_stat_svg_container { width: 16px; line-height: 17px; }
+  .rb-hist-cards .stat_title { font-size: 0.86em; line-height: 20px; }
+  .rb-hist-cards .stat_value { font-size: 0.9em; line-height: 19px; }
+  .rb-hist-cards .stat_rap { font-size: 0.9em; line-height: 19px; }
+  .rb-hist-cards .stat_robux { font-size: 0.9em; line-height: 19px; }
+}
+@media (min-width: 900px) {
+  .rb-hist-cards .ad_stat_svg_container { width: 17px; line-height: 18px; }
+  .rb-hist-cards .stat_title { font-size: 0.83em; line-height: 22px; }
+  .rb-hist-cards .stat_value { font-size: 0.98em; line-height: 21px; }
+  .rb-hist-cards .stat_rap { font-size: 0.98em; line-height: 21px; }
+  .rb-hist-cards .stat_robux { font-size: 0.98em; line-height: 21px; }
+}
+.rb-hist-cards .system_item_tag_container_1 { position: absolute; display: flex; bottom: 4px; left: 4px; }
+.rb-hist-cards .system_item_tag_container_2 { position: absolute; display: flex; bottom: 4px; left: 4px; }
+.rb-hist-cards .system_item_tag_container_3 { position: absolute; display: flex; bottom: 4px; left: 4px; }
+.rb-hist-cards .system_item_tag_container_4 { position: absolute; display: flex; bottom: 4px; left: 4px; }
+@media (max-width: 429px) {
+  .rb-hist-cards .system_item_tag_container_1 { margin-left: 0px; }
+  .rb-hist-cards .system_item_tag_container_2 { margin-left: 5px; }
+  .rb-hist-cards .system_item_tag_container_3 { margin-left: 0px; }
+  .rb-hist-cards .system_item_tag_container_4 { margin-left: 5px; }
+}
+@media (min-width: 430px) {
+  .rb-hist-cards .system_item_tag_container_1 { margin-left: 0px; }
+  .rb-hist-cards .system_item_tag_container_2 { margin-left: 7px; }
+  .rb-hist-cards .system_item_tag_container_3 { margin-left: 0px; }
+  .rb-hist-cards .system_item_tag_container_4 { margin-left: 7px; }
+}
+@media (min-width: 530px) {
+  .rb-hist-cards .system_item_tag_container_1 { margin-left: 0px; }
+  .rb-hist-cards .system_item_tag_container_2 { margin-left: 6px; }
+  .rb-hist-cards .system_item_tag_container_3 { margin-left: 6px; }
+  .rb-hist-cards .system_item_tag_container_4 { margin-left: 6px; }
+}
+@media (min-width: 750px) {
+  .rb-hist-cards .system_item_tag_container_1 { margin-left: 0px; }
+  .rb-hist-cards .system_item_tag_container_2 { margin-left: 8px; }
+  .rb-hist-cards .system_item_tag_container_3 { margin-left: 8px; }
+  .rb-hist-cards .system_item_tag_container_4 { margin-left: 8px; }
+}
+@media (max-width: 429px) {
+  .rb-hist-cards .system_item_tag_icon { margin-left: 1px; width: 13px; height: 13px; }
+}
+@media (min-width: 430px) {
+  .rb-hist-cards .system_item_tag_icon { margin-left: 2px; width: 15px; height: 15px; }
+}
+@media (min-width: 530px) {
+  .rb-hist-cards .system_item_tag_icon { margin-left: 1px; width: 12px; height: 12px; }
+}
+@media (min-width: 650px) {
+  .rb-hist-cards .system_item_tag_icon { margin-left: 1px; width: 13px; height: 13px; }
+}
+@media (min-width: 750px) {
+  .rb-hist-cards .system_item_tag_icon { margin-left: 1px; width: 14px; height: 14px; }
+}
+@media (min-width: 900px) {
+  .rb-hist-cards .system_item_tag_icon { margin-left: 1px; width: 15px; height: 15px; }
+}
+@media (min-width: 1100px) {
+  .rb-hist-cards .system_item_tag_icon { margin-left: 1px; width: 16px; height: 16px; }
+}
+.rb-hist-cards .projected_tag_icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' aria-hidden='true' viewBox='0 0 64 64'%3E%3Cpath d='M63.37 53.52C53.982 36.37 44.59 19.22 35.2 2.07a3.687 3.687 0 00-6.522 0C19.289 19.22 9.892 36.37.508 53.52c-1.453 2.649.399 6.083 3.258 6.083h56.35c1.584 0 2.648-.853 3.203-2.01.698-1.102.885-2.565.055-4.075' fill='%23ffdd15'/%3E%3Cpath d='M28.917 34.477l-.889-13.262c-.166-2.583-.246-4.439-.246-5.565 0-1.534.4-2.727 1.202-3.588.805-.856 1.863-1.286 3.175-1.286 1.583 0 2.646.551 3.178 1.646.537 1.102.809 2.684.809 4.751 0 1.215-.066 2.453-.198 3.708l-1.19 13.649c-.129 1.626-.404 2.872-.827 3.739-.426.871-1.128 1.301-2.109 1.301-.992 0-1.69-.419-2.072-1.257-.393-.841-.668-2.12-.833-3.836m3.072 18.217c-1.125 0-2.106-.362-2.947-1.093-.841-.728-1.26-1.748-1.26-3.058 0-1.143.4-2.12 1.202-2.921.805-.806 1.786-1.206 2.951-1.206s2.153.4 2.977 1.206c.815.801 1.234 1.778 1.234 2.921 0 1.29-.419 2.308-1.246 3.044a4.245 4.245 0 01-2.911 1.107' fill='%231f2e35'/%3E%3C/svg%3E"); }
+.rb-hist-cards .rare_tag_icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' aria-hidden='true' style='-ms-transform:rotate(360deg);-webkit-transform:rotate(360deg)' viewBox='0 0 128 128' transform='rotate(360)'%3E%3Cpath d='M63.85 123.84l60.1-87.8.05-.02v-.03L96.04 4H32.01L4 35.93v.03l.03.07 59.42 87.45.32.44.07-.09-.22-.83.23.84z' fill='%2381D4FA'/%3E%3ClinearGradient id='a' x1='4.111' x2='123.89' y1='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2381D4FA' offset='.001'/%3E%3Cstop stop-color='%2329B6F6' offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23a)' d='M63.79 123.93L4.11 36.03l27.9-31.96h64.03l27.85 31.96z'/%3E%3Cpath fill='none' d='M64 4l-.05.07h.1z'/%3E%3ClinearGradient id='b' x1='63.599' x2='63.599' y1='123.89' y2='36.003' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2381D4FA' offset='0'/%3E%3Cstop stop-color='%237DD3FA' offset='.221'/%3E%3Cstop stop-color='%2372CFF9' offset='.431'/%3E%3Cstop stop-color='%235EC8F8' offset='.638'/%3E%3Cstop stop-color='%2344BFF7' offset='.841'/%3E%3Cstop stop-color='%2329B6F6' offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23b)' d='M63.78 123.89L87.55 36l-47.9.05z'/%3E%3Cpath fill='%2381D4FA' d='M87.55 36h.39l-.28-.38z'/%3E%3ClinearGradient id='c' x1='93.897' x2='93.897' y1='123.91' y2='36' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23039BE5' offset='0'/%3E%3Cstop stop-color='%230398E2' offset='.369'/%3E%3Cstop stop-color='%230390D9' offset='.638'/%3E%3Cstop stop-color='%230282C9' offset='.874'/%3E%3Cstop stop-color='%230277BD' offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23c)' d='M124 36.02L87.58 36l-23.79 87.91L124 36.03z'/%3E%3ClinearGradient id='d' x1='33.944' x2='33.944' y1='123.91' y2='35.968' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2329B6F6' offset='0'/%3E%3Cstop stop-color='%2325B3F4' offset='.331'/%3E%3Cstop stop-color='%231AABEF' offset='.646'/%3E%3Cstop stop-color='%23079EE7' offset='.954'/%3E%3Cstop stop-color='%23039BE5' offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23d)' d='M39.86 36.59L39 37.75l.86-1.16-.17-.61-35.52-.01-.06.06 59.67 87.88z'/%3E%3ClinearGradient id='e' x1='29.51' x2='21.783' y1='5.457' y2='36.366' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23B3E5FC' offset='.005'/%3E%3Cstop stop-color='%234FC3F7' offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23e)' d='M40 36L32 4.1 3.74 36.05z'/%3E%3ClinearGradient id='f' x1='105.87' x2='105.87' y1='7.06' y2='37.027' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2381D4FA' offset='.009'/%3E%3Cstop stop-color='%2329B6F6' offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23f)' d='M87.74 36l8-31.9L124 36.05z'/%3E%3ClinearGradient id='g' x1='63.644' x2='63.644' y1='6.738' y2='35.715' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23E1F5FE' offset='0'/%3E%3Cstop stop-color='%23D3F0FD' offset='.275'/%3E%3Cstop stop-color='%23B3E5FC' offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M39.74 36l24-31.96L87.55 36z'/%3E%3ClinearGradient id='h' x1='47.868' x2='47.868' y1='4.484' y2='37.34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2381D4FA' offset='.009'/%3E%3Cstop stop-color='%2329B6F6' offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23h)' d='M64 4.04L40 36.05 31.74 4z'/%3E%3ClinearGradient id='i' x1='63.736' x2='96' y1='20.023' y2='20.023' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%234FC3F7' offset='.011'/%3E%3Cstop stop-color='%2329B6F6' offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23i)' d='M63.74 4.04l24 32.01L96 4z'/%3E%3Cpath d='M94.67 7l25.53 29.2-56.42 82.41L7.76 36.19 33.37 7h61.3m1.37-3H32.01L4 35.93v.03l.03.07 59.74 87.9 60.18-87.9.05-.02v-.03L96.04 4z' fill='%23424242' opacity='.2'/%3E%3C/svg%3E"); }
+.rb-hist-cards .hyped_tag_icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' aria-hidden='true' style='vertical-align:-.125em;-ms-transform:rotate(360deg);-webkit-transform:rotate(360deg)' viewBox='0 0 128 128' transform='rotate(360)'%3E%3ClinearGradient id='a' x1='64' x2='64' y1='88.452' y2='31.207' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23FB8C00' offset='.228'/%3E%3Cstop stop-color='%23EF6C00' offset='.714'/%3E%3C/linearGradient%3E%3Cpath d='M77.54 4.22s-2.01 5.7-.27 15.78c.8 4.63 4.6 11.71 7.48 16.8 8.88 15.73 3.75 29.99 3.75 29.99s3.66-5.96 8.22-13.51c4.58-7.57 11.3-10.82 11.3-10.82s-2.16 3.12-2.87 14.75c-.62 10.28 4.23 20.78 2.87 32.31-1.87 15.78-18.13 30.28-32.25 32.88-10.23 1.88-20.13 1.8-31.1-4.31-17.29-9.64-25.74-28.43-24.9-45.41.78-15.56 11.66-32.63 11.14-30.31C27.27 58.61 41.27 67.4 41.27 67.4s-4.67-22.83 6.65-40.08 29.62-23.1 29.62-23.1z' fill='url(%23a)'/%3E%3ClinearGradient id='b' x1='64' x2='64' y1='121.87' y2='65.176' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23FFB300' offset='0'/%3E%3Cstop stop-color='%23FFB504' offset='.025'/%3E%3Cstop stop-color='%23FFCE28' offset='.311'/%3E%3Cstop stop-color='%23FFE042' offset='.577'/%3E%3Cstop stop-color='%23FFEA52' offset='.815'/%3E%3Cstop stop-color='%23FFEE58' offset='1'/%3E%3C/linearGradient%3E%3Cpath d='M62.46 43.73s1.18 15.15-6.58 27.34c-3.74 5.88-11.76 11.92-15.15 19.27-3.38 7.32-3.61 16.45 1.5 24.6 4.8 7.65 19.65 8.75 21.41 8.83 11.34.46 31.34-6.7 24.81-30.61-2.06-7.54-7.43-10.77-7.43-10.77s.33 3.81-2.65 8.64S71 96.8 71 96.8s12.05-10.01 5.18-31.89c-3.79-12.08-13.72-21.18-13.72-21.18z' fill='url(%23b)'/%3E%3Cpath d='M72.58 10.76c-.08 2.68.08 6.01.76 9.92.89 5.12 4.51 12.02 7.93 18.09 7.81 13.83 3.65 26.17 3.47 26.67-.69 1.93.18 4.07 2.03 4.96a4.005 4.005 0 005.14-1.52c.04-.06 3.71-6.06 8.23-13.53.41-.69.85-1.33 1.3-1.94-.11 1.1-.2 2.28-.28 3.56-.32 5.2.62 10.35 1.53 15.33 1 5.46 2.03 11.11 1.36 16.75-1.67 14.08-16.69 27.15-29 29.41-3.7.68-6.97 1.01-9.99 1.01-6.59 0-12.45-1.55-18.43-4.89-7.49-4.18-13.6-10.51-17.65-18.3-3.75-7.22-5.6-15.53-5.2-23.41.28-5.65 2.04-11.55 4-16.47 3.28 9.19 10.9 14.09 11.36 14.38.65.41 1.39.61 2.13.61a3.993 3.993 0 003.92-4.8c-.04-.21-4.22-21.39 6.08-37.09 6.42-9.78 15.38-15.67 21.31-18.74m4.96-6.54s-18.3 5.83-29.62 23.09-6.65 40.09-6.65 40.09-14-8.78-10.35-25.03c.03-.14.02-.21-.03-.21-.76 0-10.38 15.92-11.11 30.52-.85 16.97 7.61 35.77 24.9 45.41 7.11 3.97 13.78 5.39 20.38 5.39 3.57 0 7.12-.42 10.72-1.08 14.12-2.6 30.37-17.1 32.25-32.88 1.37-11.53-3.49-22.03-2.87-32.31.7-11.63 2.87-14.75 2.87-14.75s-6.73 3.25-11.3 10.82c-4.56 7.55-8.22 13.51-8.22 13.51s5.13-14.26-3.75-29.99c-2.88-5.1-6.68-12.17-7.48-16.8-1.75-10.08.26-15.78.26-15.78zM108.03 42z' fill='%23424242' opacity='.2'/%3E%3Cpath d='M65.98 53.88c2.4 3.31 4.91 7.54 6.39 12.23 5.9 18.82-3.55 27.29-3.92 27.61a3.995 3.995 0 00-1.04 4.83 4.011 4.011 0 004.45 2.16c.62-.14 6.16-1.5 9.92-7.6.53-.86.98-1.71 1.35-2.52.57 1.03 1.08 2.23 1.46 3.61 2.03 7.42 1.35 13.42-2.01 17.82-4.37 5.73-12.37 7.76-17.9 7.76-.3 0-.59-.01-.87-.02-3.68-.15-14.92-1.75-18.18-6.96-3.98-6.33-4.43-13.91-1.26-20.8 1.72-3.73 5.03-7.3 8.23-10.75 2.53-2.73 4.92-5.3 6.66-8.04 4.12-6.48 5.94-13.65 6.72-19.33m-3.52-10.15s1.18 15.15-6.58 27.34c-3.74 5.88-11.76 11.92-15.15 19.27-3.38 7.32-3.61 16.45 1.5 24.6 4.8 7.65 19.65 8.75 21.41 8.83.34.01.69.02 1.04.02 11.47 0 30.11-7.43 23.77-30.63-2.06-7.54-7.43-10.77-7.43-10.77s.33 3.81-2.65 8.64C75.39 95.84 71 96.8 71 96.8s12.05-10.01 5.18-31.89c-3.79-12.08-13.72-21.18-13.72-21.18z' fill='%23424242' opacity='.2'/%3E%3C/svg%3E"); }
+
+/* ---- USD (src/usd.js): RoUtility's, golden, as a row like Rolimon's Value and RAP (their sizes at each width) ---- */
+:where(html[data-rb-agreed]) .ad_side_details > .stat_usd { font-size: 0.82em; line-height: 16px; font-weight: 700; }
+@media (min-width: 345px) { :where(html[data-rb-agreed]) .ad_side_details > .stat_usd { line-height: 18px; } }
+@media (min-width: 600px) { :where(html[data-rb-agreed]) .ad_side_details > .stat_usd { font-size: 0.9em; line-height: 19px; } }
+@media (min-width: 900px) { :where(html[data-rb-agreed]) .ad_side_details > .stat_usd { font-size: 0.98em; line-height: 21px; } }
+:where(html[data-rb-agreed]) #item_select_modal .item_select_modal_stat_usd { font-size: 1.25em; line-height: 26px; font-weight: 600; }
+.rb-item-modal .modal_header_blue_gradient { color: rgb(221, 221, 221); padding: 0.75rem 1rem; background: linear-gradient(125deg, rgb(0, 109, 183), rgb(5, 37, 84)); }
+.rb-item-modal .item_select_modal_stat_title { font-size: 1.025em; line-height: 26px; color: rgb(221, 221, 221); }
+.rb-item-modal .item_select_modal_stat_value { font-size: 1.25em; line-height: 26px; color: rgb(91, 192, 222); font-weight: 600; }
+.rb-item-modal .item_select_modal_stat_rap { font-size: 1.25em; line-height: 26px; color: rgb(98, 196, 98); font-weight: 600; }
+@media (max-width: 499px) { .rb-item-modal #item_select_modal_item_image { width: 110px; height: 110px; } }
+@media (min-width: 500px) { .rb-item-modal #item_select_modal_item_image { width: 150px; height: 150px; } }
+@media (min-resolution: 1.05dppx) and (max-resolution: 1.15dppx) {
+  :where(html[data-rb-agreed]) :is(#item_select_modal, .rb-item-modal) :is(.item_select_modal_stat_title, .item_select_modal_stat_value, .item_select_modal_stat_rap, .item_select_modal_stat_usd) { line-height: calc(290px / 11); }
+  :where(html[data-rb-agreed]) :is(#item_select_modal, .rb-item-modal) :is(.item_select_modal_stat_value, .item_select_modal_stat_rap, .item_select_modal_stat_usd) { position: relative; top: -1px; }
+}
+@media (min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) {
+  :where(html[data-rb-agreed]) :is(#item_select_modal, .rb-item-modal) :is(.item_select_modal_stat_title, .item_select_modal_stat_value, .item_select_modal_stat_rap, .item_select_modal_stat_usd) { line-height: 25.6px; }
+}
+@media (min-resolution: 1.4dppx) and (max-resolution: 1.6dppx) {
+  :where(html[data-rb-agreed]) :is(#item_select_modal, .rb-item-modal) :is(.item_select_modal_stat_value, .item_select_modal_stat_rap, .item_select_modal_stat_usd) { position: relative; top: calc(-2px / 3); }
+}
+#rb-history-pane img.rb-hist-open { cursor: pointer; }
+body .rb-usd, body .tooltip .tooltip-inner .rb-usd-tip { color: #e0c474; }
+body .tooltip .tooltip-inner .rb-val-tip { color: #5bc0de; }
+body .tooltip .tooltip-inner .rb-rap-tip { color: #62c462; }
+:where(html[data-rb-agreed]) body .ad_side_details, .rb-hist-cards .ad_side_details { row-gap: 2px; }
+@media (min-width: 345px) {
+  :where(html[data-rb-agreed]) body .ad_side_details > .stat_value, :where(html[data-rb-agreed]) body .ad_side_details > .stat_rap, :where(html[data-rb-agreed]) body .ad_side_details > .stat_usd { line-height: 20px; }
+}
+@media (min-width: 900px) {
+  :where(html[data-rb-agreed]) body .ad_side_details > .stat_value, :where(html[data-rb-agreed]) body .ad_side_details > .stat_rap, :where(html[data-rb-agreed]) body .ad_side_details > .stat_usd { line-height: 22px; }
+}
+@media (min-resolution: 1.05dppx) and (max-resolution: 1.15dppx) {
+  :where(html[data-rb-agreed]) body .ad_side_details, .rb-hist-cards .ad_side_details { row-gap: calc(260px / 11 - 22px); }
+}
+@media (min-resolution: 1.05dppx) and (max-resolution: 1.15dppx) and (max-width: 899px) {
+  :where(html[data-rb-agreed]) body .ad_side_details, .rb-hist-cards .ad_side_details { row-gap: calc(240px / 11 - 20px); }
+}
+@media (min-width: 900px) and (min-resolution: 0.95dppx) and (max-resolution: 1.05dppx) {
+  :where(html[data-rb-agreed]) body .ad_side_details > :is(.stat_value, .stat_rap, .stat_usd), .rb-hist-cards .ad_side_details > :is(.stat_value, .stat_rap, .stat_usd) { position: relative; top: -1px; }
+}
+@media (min-width: 900px) and (min-resolution: 0.85dppx) and (max-resolution: 0.95dppx) {
+  :where(html[data-rb-agreed]) body .ad_side_details, .rb-hist-cards .ad_side_details { row-gap: calc(220px / 9 - 22px); }
+  :where(html[data-rb-agreed]) body .ad_side_details > :is(.stat_value, .stat_rap, .stat_usd), .rb-hist-cards .ad_side_details > :is(.stat_value, .stat_rap, .stat_usd) { position: relative; top: calc(-10px / 9); }
+}
+@media (min-width: 900px) and (min-resolution: 0.775dppx) and (max-resolution: 0.85dppx) {
+  :where(html[data-rb-agreed]) body .ad_side_details, .rb-hist-cards .ad_side_details { row-gap: calc(95px / 4 - 22px); }
+}
+/* the creator's and calculator's totals (Rolimon's 19px numbers) */
+span.rb-usd-box-total { font-weight: 600; font-size: 19px; }
+:where(html[data-rb-agreed]) body .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: 29px; }
+:where(html[data-rb-agreed]) body .trade-totals-grid .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: 23px; }
+:where(html[data-rb-agreed]) body .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) > .text-truncate > span {
+  display: block !important; padding-top: 0 !important; padding-bottom: 0 !important; height: var(--rb-tot-row); line-height: var(--rb-tot-row) !important; }
+@media (min-resolution: 0.775dppx) and (max-resolution: 0.85dppx) {
+  :where(html[data-rb-agreed]) body .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: calc(230px / 8); }
+  :where(html[data-rb-agreed]) body .trade-totals-grid .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: calc(180px / 8); }
+}
+@media (min-resolution: 0.85dppx) and (max-resolution: 0.95dppx) {
+  :where(html[data-rb-agreed]) body .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: calc(260px / 9); }
+  :where(html[data-rb-agreed]) body .trade-totals-grid .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: calc(210px / 9); }
+}
+@media (min-resolution: 1.05dppx) and (max-resolution: 1.15dppx) {
+  :where(html[data-rb-agreed]) body .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: calc(320px / 11); }
+  :where(html[data-rb-agreed]) body .trade-totals-grid .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: calc(250px / 11); }
+}
+@media (min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) {
+  :where(html[data-rb-agreed]) body .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: 28.8px; }
+  :where(html[data-rb-agreed]) body .trade-totals-grid .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: 23.2px; }
+}
+@media (min-resolution: 1.4dppx) and (max-resolution: 1.6dppx) {
+  :where(html[data-rb-agreed]) body .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: calc(86px / 3); }
+  :where(html[data-rb-agreed]) body .trade-totals-grid .d-flex:has(> .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) { --rb-tot-row: calc(70px / 3); }
+}
+/* on the creator (Rolimon's own 12 px labels and 19 px numbers; the calculator's 12.16 and 18 are centred as they are) the
+   number drew 1 screen px under its label's middle at 100 % and 1 over it at 90 %: there the number 1 screen px up, and the
+   label 1 up (never the number down: that stood 1 px out of its column's bottom, so the column could scroll by it, and
+   whatever scrolls it, a page's search or a script showing a number, lifted the number back). (At 110 and 125 % half a px,
+   as near as the capitals and digits allow: an odd and an even number of pixel rows tall) */
+@media (min-resolution: 0.95dppx) and (max-resolution: 1.05dppx) {
+  :where(html[data-rb-agreed]) body :not(.trade-totals-grid) > .d-flex > .text-truncate:has(> :is(#offer_rap_total_textbox, #request_rap_total_textbox)) > span { position: relative; top: -1px; }
+}
+@media (min-resolution: 0.85dppx) and (max-resolution: 0.95dppx) {
+  :where(html[data-rb-agreed]) body :not(.trade-totals-grid) > .d-flex > .text-truncate:has(+ .text-truncate > :is(#offer_rap_total_textbox, #request_rap_total_textbox)) > span { position: relative; top: calc(-10px / 9); }
+}
+body .mix_item .d-flex.justify-content-between[style*="line-height"] ~ .d-flex.rb-usd-row { margin-top: -0.3em; }
+@media (min-resolution: 1.01dppx) {
+  body .mix_item .d-flex.justify-content-between[style*="line-height"] ~ .d-flex.rb-usd-row { margin-top: calc(-0.3em - 1px); }
+}
+@media (min-resolution: 1.05dppx) and (max-resolution: 1.15dppx) {
+  body .mix_item:has(.rb-usd-row) .d-flex.justify-content-between[style*="line-height"] + .d-flex:not(.rb-usd-row) { margin-top: -0.185px; }
+  body .mix_item .d-flex.justify-content-between[style*="line-height"] ~ .d-flex.rb-usd-row { margin-top: calc(-0.3em + 2px / 11); }
+}
+@media (min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) {
+  body .mix_item .d-flex.justify-content-between[style*="line-height"] ~ .d-flex.rb-usd-row { margin-top: calc(-0.3em - 0.4px); }
+}
+@media (min-resolution: 0.85dppx) and (max-resolution: 0.95dppx) {
+  body .mix_item:has(.rb-usd-row) .d-flex.justify-content-between[style*="line-height"] + .d-flex:not(.rb-usd-row) { margin-top: 0.226px; }
+  body .mix_item .d-flex.justify-content-between[style*="line-height"] ~ .d-flex.rb-usd-row { margin-top: calc(-0.3em - 2px / 9); }
+}
+/* the deals' cards: the empty row the USD row took the place of */
+body .mix_item .d-flex.rb-usd-gave { display: none !important; }
+/* a player's card with copies: Rolimon's Total RAP row (Total Value's for an item with no value) gives its place to Total
+   USD (src/usd.js copyTotals), which stands where Rolimon's rows stand */
+body .mix_item .d-flex.rb-usd-hid { display: none !important; }
+body .mix_item .d-flex.rb-usd-row.rb-usd-sum { margin-top: 0; }
+body #search_modal .global_item_search_mix_item .d-flex.rb-usd-row { margin-bottom: -3px; }
+@media (min-resolution: 1.05dppx) {
+  body #search_modal .global_item_search_mix_item .d-flex.rb-usd-row { margin-bottom: -4px; }
+}
+@media (min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) {
+  body #search_modal .global_item_search_mix_item .d-flex.rb-usd-row { margin-bottom: -2.5px; } /* (its number 1 px lower there, below) */
+}
+:where(html[data-rb-agreed]) body .mix_item.pb-2:not(.global_item_search_mix_item) > a > .px-2.pt-1 > .d-flex.justify-content-between:not([style*="line-height"]) { line-height: 20px; height: 20px; align-items: center; }
+@media (min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) {
+  :where(html[data-rb-agreed]) body .mix_item.pb-2:not(.global_item_search_mix_item) > a > .px-2.pt-1 > .d-flex.justify-content-between:not([style*="line-height"]) > :last-child,
+  :where(html[data-rb-agreed]) body #search_modal .global_item_search_mix_item .d-flex.justify-content-between > :last-child { position: relative; top: 1px; }
+}
+:where(html[data-rb-agreed]) body .mix_item.pb-2:not(.global_item_search_mix_item):has(> a > .px-2.pt-1 > .d-flex.justify-content-between:last-child) { padding-bottom: 5px !important; }
+/* an item's page: five boxes in a row (four: Rolimon's), the last across both columns where there are two */
+@media (min-width: 768px) { .value-stats-grid.rb-usd-grid { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 370px) and (max-width: 767px) { .value-stats-grid.rb-usd-grid > :last-child { grid-column: span 2; } }
+.value-stat-box.rb-usd-stat .value_svg svg { width: 100%; height: 100%; }
+:where(html[data-rb-agreed]) body .wishlist_slider_info_section > .d-flex.justify-content-between { line-height: 20px !important; height: 20px; align-items: center; }
+/* (a fixed height, the text centred in it: the 0.89em number in a 20 px line made each row a fraction taller, 21 px apart at 100 %) */
+/* and as much space under USD's number as between the rows' numbers: 1 px more under it at 100 % and below (measured on
+   the drawn digits: 11 between, 9 under without it); from 105 % it already is (13 and 13 at 125 %) */
+body .wishlist_slider_info_section > .d-flex.rb-usd-row { margin-bottom: 0; height: 21px; padding-bottom: 1px; }
+@media (min-resolution: 1.05dppx) {
+  body .wishlist_slider_info_section > .d-flex.rb-usd-row { height: 20px; padding-bottom: 0; }
+}
+/* (padding, not margin: a last row's margin merges with the section's own 0.25em under it, and the bigger one wins; and
+   inside a 21 px row, Bootstrap's boxes counting their padding in their height) */
+html[data-rb-stats] .player_info_grid .stats_box > .d-flex,
+html[data-rb-stats="wait"] .d-flex:has(> h1.page_title) { visibility: hidden; animation: rb-stats-show 1ms 1.5s forwards; }
+@keyframes rb-stats-show { to { visibility: visible; } }
+.stats_box div.d-flex.rb-names-moved,
+.stats_box div.d-flex.rb-stats-ghost { visibility: hidden !important; height: 0 !important; overflow: hidden !important; }
+/* the rows level: Value's spaced as the others are (Rolimon's own is 4 px higher under 768 px wide) */
+.stats_box > .d-flex.rb-stats > div > .d-flex > .mt-sm-2 { margin-top: 1rem !important; }
+@media (max-width: 767.98px) {
+  .stats_box > .d-flex.rb-stats > div > .d-flex > .mt-sm-2 { padding-top: 0 !important; }
+  .stats_box > .d-flex.rb-stats > div > .d-flex > .mx-2.pt-0 { padding-top: 0.25rem !important; }
+}
+.stats_box .d-flex.rb-count-moved { display: none !important; }
+@keyframes rb-stat-spin { to { transform: rotate(360deg); } }
+#rb_history_usd_then.player_stat_spinner::before { content: ''; box-sizing: border-box; position: absolute; top: 12px; left: 16px; width: 18px; height: 18px; margin-top: -9px; margin-left: -9px; border-radius: 50%; border: 2px solid #ccc; border-top-color: #333; animation: rb-stat-spin .6s linear infinite; }
+.rb-hoards-row { display: flex; align-items: baseline; gap: 24px; }
+.rb-hist-count { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.rb-hist-count > #player_num_limiteds { font-size: inherit; line-height: inherit; margin: 0; color: #f8f9fa; font-weight: 600; }
+/* the previous names' "Show" button by their name, Rolimon's own (small, grey, its own padding; for one name, made like
+   it: src/usd.js), the icon and words centred in it */
+a.btn.rb-names-btn { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; white-space: nowrap; }
+
+.navbar-nav.rb-values-corner { position: absolute; right: 16px; display: flex; flex-direction: row; align-items: stretch; z-index: 5; }
+.navbar_menu_item_outer.rb-values-nav { min-width: 72px; max-width: none; }
+.rb-values-nav .navbar_menu_item_inner { cursor: pointer; }
+/* (in Rolimon's icon box, as tall, so the word sits on its items' line; as wide as the switch) */
+.rb-values-nav .site_navbar_menu_icon_svg.rb-values-seg-box { width: auto; display: flex; align-items: center; justify-content: center; }
+.rb-values-seg { display: flex; width: 56px; height: 26px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 13px; overflow: hidden; color: #fff; }
+.rb-values-half { flex: 1; display: flex; align-items: center; justify-content: center; opacity: 0.55; }
+.rb-values-half.rb-on { background: #0084dd; opacity: 1; }
+.rb-values-nav .navbar_menu_item_inner:hover .rb-values-half:not(.rb-on) { opacity: 0.8; }
+.rb-values-half svg { width: 16px; height: 16px; display: block; }
+/* (left off where Rolimon's row has no room for it on one line: src/values.js) */
+.navbar_menu_item_outer.rb-values-nav-off { display: none !important; }
+/* the trade calculator's copies badge (src/page-world.js calcCopies): the ad creator's own "player-item-quantity", its
+   rules as that page's own <style> has them (the calculator's page doesn't) */
+.rb-copies.player-item-quantity { background-color: #222; color: #eee; font-size: 12px; position: absolute; bottom: 2px; right: 2px; padding: 0px 4px 0px 4px; }
+.hold_item_tag_icon.rb-nft { width: 24px; height: 24px; margin-left: 3px; flex: none; background-repeat: no-repeat; background-size: contain; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' aria-hidden='true' viewBox='3 3 26 26'%3E%3Cpath d='M16 3.667C9.19 3.667 3.667 9.187 3.667 16S9.19 28.333 16 28.333c6.812 0 12.333-5.52 12.333-12.333S22.813 3.667 16 3.667zm0 3c1.85 0 3.572.548 5.024 1.48L8.147 21.024A9.263 9.263 0 016.667 16c0-5.146 4.187-9.333 9.333-9.333zm0 18.666a9.271 9.271 0 01-5.024-1.48l12.876-12.877A9.263 9.263 0 0125.332 16c0 5.146-4.186 9.333-9.332 9.333z' fill='red'/%3E%3C/svg%3E"); }
+/* (more than fit wrap onto a second line, right-aligned, never over the top left row: the clock and the Not For Trade
+   sign, 54 px, kept clear) */
+.rb-ask { position: absolute; display: flex; flex-wrap: wrap; justify-content: flex-end; top: 1px; right: 1px; max-width: calc(100% - 58px); z-index: 1; }
+.rb-ask-icon { margin-right: 3px; margin-top: 2px; width: 24px; height: 24px; flex: none; background-repeat: no-repeat; background-size: contain; }
+.rb-ask-value { height: 24px; padding: 4px 6px 4px 5px; font-size: 15px; font-weight: 400; line-height: 1.1em; color: #fff; margin-right: 2px; margin-top: 2px; border-radius: 8px; background-color: #222; white-space: nowrap; }
+.rb-ask-upgrade { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 65 65' xmlns='http://www.w3.org/2000/svg' xml:space='preserve' fill-rule='evenodd' clip-rule='evenodd' stroke-linejoin='round' stroke-miterlimit='2'%3E%3Ccircle cx='32.39' cy='32.39' r='32.39' fill='%23222' transform='matrix(1 0 0 -1 0 64.78)'/%3E%3Cpath d='m49.5964 15.7963-6.1956 23.2038-16.9973-16.9677 23.193-6.236Z' fill='%2331c45f'/%3E%3Cpath fill='%2331c45f' d='m22.374 51.8296 22.3747-22.3743-9.3739-9.3741L13 42.4554z'/%3E%3C/svg%3E"); }
+.rb-ask-downgrade { background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8' standalone='no'%3F%3E%3C!DOCTYPE svg PUBLIC '-//W3C//DTD SVG 1.1//EN' 'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3E%3Csvg width='100%25' height='100%25' viewBox='0 0 65 65' version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' xml:space='preserve' xmlns:serif='http://www.serif.com/' style='fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;'%3E%3Cg id='Layer_2' transform='matrix(1,0,0,-1,0,64.78)'%3E%3Cg id='Layer_1-2'%3E%3Ccircle cx='32.39' cy='32.39' r='32.39' style='fill:rgb(34,34,34);'/%3E%3C/g%3E%3Cg transform='matrix(0.377434,0.376776,-0.376776,0.377434,39.9593,-1.94505)'%3E%3Cpath d='M36,10.485L58.517,49.485L13.483,49.485L36,10.485Z' style='fill:rgb(0,132,221);'/%3E%3C/g%3E%3Cg transform='matrix(0.89499,-0.894966,-0.72107,-0.721089,21.2073,77.8372)'%3E%3Crect x='15' y='17' width='25' height='13' style='fill:rgb(0,132,221);'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A"); }
+.rb-ask-equal { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 65 65' xmlns='http://www.w3.org/2000/svg' xml:space='preserve' fill-rule='evenodd' clip-rule='evenodd' stroke-linejoin='round' stroke-miterlimit='2'%3E%3Ccircle cx='32.39' cy='32.39' r='32.39' fill='%230084dd' transform='matrix(1 0 0 -1 0 64.78)'/%3E%3Cpath d='M48.138 19.7886v10.5745H16.6144V19.7886H48.138Zm0 15.8617v10.5745H16.6144V35.6503H48.138Z' fill='%23fff' fill-rule='nonzero'/%3E%3C/svg%3E"); }
+.rb-ask-overpay { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 65 65' xmlns='http://www.w3.org/2000/svg' xml:space='preserve' fill-rule='evenodd' clip-rule='evenodd' stroke-linejoin='round' stroke-miterlimit='2'%3E%3Ccircle cx='32.39' cy='32.39' r='32.39' fill='%2331c45f' transform='matrix(1 0 0 -1 0 64.78)'/%3E%3Cpath d='M19.8589 49.5163c-3.612 0-6.5323-1.5467-8.7994-4.6401-2.267-3.0935-3.4198-7.2347-3.4198-12.4735 0-4.9396 1.1143-9.0309 3.2661-12.274 2.1903-3.2431 5.1874-4.8896 9.03-4.8896 3.5735 0 6.4938 1.5467 8.7224 4.5903 2.2287 3.0435 3.3814 7.1348 3.3814 12.224 0 5.2888-1.1527 9.5298-3.4198 12.723-2.267 3.1433-5.1874 4.74-8.761 4.74Zm-.0385-7.534c1.345 0 2.3056-.7484 2.882-2.2452.5763-1.4968.8453-4.241.8453-8.2824 0-5.7378-1.1912-8.6317-3.5735-8.6317-2.5745 0-3.8426 3.293-3.8426 9.879 0 6.1869 1.2296 9.2803 3.6888 9.2803ZM43.3335 36.943v12.0744H35.341V15.738h10.9512c2.7282 0 4.8031.449 6.2249 1.2474 1.4217.7983 2.536 2.0456 3.3814 3.742.8069 1.6466 1.2296 3.5425 1.2296 5.5882 0 3.1932-.8454 5.7378-2.536 7.6837-1.7292 1.9458-3.9963 2.9437-6.8398 2.9437h-4.4188Zm-.1153-7.1348h2.6129c2.3055 0 3.4582-1.0977 3.4582-3.343 0-2.0456-1.0374-3.0934-3.1892-3.0934h-2.882v6.4364Z' fill='%23fff' fill-rule='nonzero'/%3E%3C/svg%3E"); }
+.rb-ask-lowball { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 65 65' xmlns='http://www.w3.org/2000/svg' xml:space='preserve' fill-rule='evenodd' clip-rule='evenodd' stroke-linejoin='round' stroke-miterlimit='2'%3E%3Ccircle cx='32.39' cy='32.39' r='32.39' fill='%23c90000' transform='matrix(1 0 0 -1 0 64.78)'/%3E%3Cpath d='M29.5194 41.011V49.5H10.9958V14.9743h8.1314V41.011h10.3922ZM32.3584 49.5V14.9743h13.4069c2.8162 0 4.8391.9318 6.1084 2.7952 1.309 1.8117 1.9436 3.934 1.9436 6.2633 0 1.76-.3966 3.3128-1.1106 4.6586-.7537 1.3976-1.8643 2.3811-3.3319 2.8987 3.4112 1.087 5.1168 3.727 5.1168 8.0233 0 2.588-.595 4.8656-1.785 6.8844-1.2295 2.0187-3.8078 3.0022-7.7743 3.0022H32.3584Zm7.4968-21.2744h3.7285c.952 0 1.6263-.3106 2.023-.9318.3569-.6211.5552-1.294.5552-2.0187 0-1.9152-.9123-2.847-2.6972-2.847h-3.6095v5.7975Zm0 13.6135h3.9268c.9916 0 1.7056-.3623 2.1816-.9834.4363-.6212.6743-1.3459.6743-2.1223 0-.7765-.238-1.5011-.6743-2.174-.4363-.673-1.2693-1.0353-2.4592-1.0353h-3.6492v6.315Z' fill='%23fff' fill-rule='nonzero'/%3E%3C/svg%3E"); }

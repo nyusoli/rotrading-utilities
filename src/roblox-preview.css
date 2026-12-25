@@ -1,0 +1,70 @@
+/* A trade's preview (src/roblox-preview.js). */
+.rb-pv {
+  position: fixed; z-index: 10000; left: 0; top: 0; pointer-events: none; box-sizing: border-box;
+  padding: 10px 12px 12px; border-radius: 8px;
+  background: var(--color-surface-100, #191a1f);
+  border: 1px solid var(--color-stroke-default, rgba(208, 217, 251, 0.12));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  color: var(--color-content-default, #d5d7dd);
+  font-size: 12px; line-height: 16px; font-weight: 400; text-align: left; white-space: nowrap; letter-spacing: normal;
+}
+.rb-pv[hidden], .rb-pv [hidden] { display: none !important; }
+.rb-pv-msg { padding: 0 4px; font-size: 14px; line-height: 20px; color: var(--color-content-muted, #bcbec8); }
+
+/* the layout: a grid of two columns, the pictures and the totals (the sides and their rows lend it their children) */
+.rb-pv-body { display: grid; grid-template-columns: auto auto; column-gap: 18px; row-gap: 5px; }
+.rb-pv-side, .rb-pv-row { display: contents; }
+.rb-pv-head {
+  grid-column: 1 / -1; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--color-content-muted, #bcbec8);
+}
+.rb-pv-side + .rb-pv-side .rb-pv-head { margin-top: 5px; }
+.rb-pv-tiles { grid-column: 1; display: flex; gap: 6px; }
+/* (a tile as wide as its picture, or its Value when that's wider) */
+.rb-pv-tile { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 56px; }
+
+/* the parts */
+.rb-pv-num { font-weight: 600; color: var(--color-content-emphasis, #f7f7f8); }
+.rb-pv-val { display: inline-flex; align-items: center; gap: 2px; min-width: 0; font-size: 11px; line-height: 14px; }
+.rb-pv .rb-rx-ic { width: 12px; height: 12px; }
+.rb-pv-val .rb-rx-ic { width: 11px; height: 11px; }
+/* (Rolimon's logo leaves 9.62 of its 64 units blank each side: drawn as wide as its ink, as in src/roblox.css) */
+.rb-pv-val .rb-rx-ic-roli { margin: 0 -1.65px; }
+.rb-pv-pic {
+  position: relative; flex: none; box-sizing: border-box; width: 56px; height: 56px; border-radius: 6px; overflow: hidden;
+  background: #3f3f48;
+}
+.rb-pv-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* the serial in Roblox's pill (.limited-icon-container: its grey, bottom left) */
+.rb-pv-pic .rb-pv-serial {
+  position: absolute; left: 3px; bottom: 3px; padding: 0 4px; border-radius: 7px;
+  background: var(--color-extended-gray-700, #494d5a); color: var(--color-content-emphasis, #f7f7f8);
+  font-size: 10px; line-height: 14px; font-weight: 600;
+}
+.rb-pv-pic-robux { display: flex; align-items: center; justify-content: center; }
+.rb-pv-pic-robux .icon-robux-16x16 { zoom: 1.5; }
+/* a side's totals: Value (bold, its logo) and USD (gold) centred under each other, as the trade window's */
+.rb-pv-sum { grid-column: 2; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.rb-pv-sum-val, .rb-pv-sum-usd { display: flex; align-items: center; gap: 4px; }
+.rb-pv-sum-val { font-size: 14px; line-height: 18px; }
+.rb-pv-sum-val .rb-pv-num { font-weight: 700; }
+.rb-pv-sum-val .rb-rx-ic { width: 14px; height: 14px; }
+.rb-pv-sum-val .rb-rx-ic-roli { margin: 0 -2.1px; }
+.rb-pv-sum-usd { font-size: 12px; line-height: 16px; }
+.rb-pv-sum-usd .rb-pv-num { color: #e0c474; }
+/* the difference: the trade window's bar, smaller (0.1em more on the right: the words' sign and ")" leave them a little
+   right of the middle otherwise, as measured there) */
+.rb-pv-diff {
+  grid-column: 1 / -1; margin-top: 7px;
+  display: flex; align-items: center; justify-content: center; gap: 5px; box-sizing: border-box; min-height: 26px;
+  padding: 3px calc(8px + 0.1em) 3px 8px; background: #2d2f30; color: var(--color-content-emphasis, #f7f7f8);
+  font-size: 13px; line-height: 18px; font-weight: 500;
+}
+.rb-pv-arrow { display: inline-flex; flex: none; width: 14px; height: 14px; }
+.rb-pv-arrow svg { display: block; width: 100%; height: 100%; }
+.rb-pv-diff[data-way="up"] .rb-pv-arrow { color: #47d756; }
+.rb-pv-diff[data-way="down"] .rb-pv-arrow { color: #e0123d; }
+
+/* Roblox's light theme */
+.light-theme .rb-pv { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.light-theme .rb-pv-pic { background: #e3e4e6; }
+.light-theme .rb-pv-diff { background: #e3e4e6; }

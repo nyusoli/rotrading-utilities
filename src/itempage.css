@@ -1,0 +1,8 @@
+/* An item's page on Rolimon's (src/itempage.js). */
+html[data-rb-item-page]:not([data-rb-off~="roli-item-layout"]) #stats-pane-overview:not([data-rb-done]) > *,
+html[data-rb-item-page]:not([data-rb-off~="roli-item-layout"]) #stats-pane-more-info:not([data-rb-done]) > *,
+html[data-rb-item-page] .value-stats-grid:not([data-rb-done]) > * {
+  visibility: hidden;
+  animation: rb-item-page-show 0s linear 1.5s forwards;
+}
+@keyframes rb-item-page-show { to { visibility: visible; } }

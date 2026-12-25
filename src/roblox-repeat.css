@@ -1,0 +1,5 @@
+/* The "already traded" warning (src/roblox-repeat.js). */
+.rb-rp-line { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--color-extended-orange-500, #fa945a); background: rgba(245, 118, 48, 0.16); }
+.rb-rp-sign { flex: none; width: 16px; height: 16px; }
+.rb-rp-sign svg { display: block; width: 100%; height: 100%; }
+.light-theme .rb-rp-line { color: #a8430a; }

@@ -1,0 +1,7 @@
+/* The "no longer own" warning (src/roblox-owned.js). */
+.rb-ow-note { clear: both; padding: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600; color: #ff5c60; overflow-wrap: anywhere; }
+.light-theme .rb-ow-note { color: #c9252d; }
+html:not([data-rb-off~="rbx-owned"]) .trades-list-detail li.trade-item-card.rb-ow-gone { opacity: 0.35; }
+/* the settings' switch "Items no longer owned" off (src/settings.js puts rbx-owned in <html data-rb-off>): the lines and
+   the fading gone at once, before src/roblox-owned.js's next pass takes them away */
+html[data-rb-off~="rbx-owned"] .rb-ow-note { display: none !important; }

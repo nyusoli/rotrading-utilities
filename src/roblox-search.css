@@ -1,0 +1,23 @@
+/* The inventories' search box (src/roblox-search.js). */
+/* The send page's inventory search (src/roblox-search.js): our box in the inventory's filter row, after Roblox's category
+   chip ("All"), as wide as Roblox's own box is when it's open; Roblox's own search (its round button, or its box once
+   opened) hidden while ours is there: kept working behind ours, which puts what's typed in it. display: none, so Roblox
+   can't move the keyboard's focus to its hidden box when it opens it. The look is Roblox's own classes (its search box's,
+   on the element); only what they don't give is here. */
+html:not([data-rb-off~="rbx-search"]) .inventory-filter-row:has(> .rb-sr) > .inventory-search { display: none !important; }
+.rb-sr { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+.rb-sr-field { box-sizing: border-box; }
+/* (the typed words take what the full name leaves: the name's whole width first, up to 60 %) */
+.rb-sr .rb-sr-input { flex: 1 1 0; min-width: 0; }
+.rb-sr .rb-sr-input::-webkit-search-cancel-button,
+.rb-sr .rb-sr-input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+/* the full name an acronym stands for, faint, at the box's end */
+.rb-sr .rb-sr-hint { flex: 0 1 auto; min-width: 0; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rb-sr [hidden] { display: none !important; }
+/* the cards Roblox shows that don't match what's typed (src/roblox-search.js marks them; Roblox's server answers
+   loosely); nothing's removed, so they're back as soon as the box is emptied */
+html:not([data-rb-off~="rbx-search"]) .trade-inventory-panel li.trade-item-card[data-rb-sr-hide] { display: none !important; }
+/* the settings' switch "Inventory search" off (src/settings.js puts rbx-search in <html data-rb-off>): our box gone,
+   Roblox's own search and every card shown at once, before src/roblox-search.js's next pass takes the box away and
+   empties and closes Roblox's */
+html[data-rb-off~="rbx-search"] .rb-sr { display: none !important; }
