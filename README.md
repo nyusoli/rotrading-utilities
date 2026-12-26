@@ -52,7 +52,10 @@ Dynamic heads count as bundles on Roblox and as faces on Rolimon's older pages: 
 
 ## Installing
 
-From GitHub (until it's in the Chrome Web Store):
+**[Get it from the Chrome Web Store](https://chromewebstore.google.com/detail/rotrading-utilities/lhabgdndkdnopfnhbppaebckegpkbjgc)**
+(for Brave and Edge too). New versions then come by themselves.
+
+Or by hand, from GitHub:
 
 1. Download this repository (Code › Download ZIP) and unzip it somewhere it can stay.
 2. Open **chrome://extensions** (in Brave: brave://extensions) and turn on **Developer mode** (top right).
@@ -60,7 +63,7 @@ From GitHub (until it's in the Chrome Web Store):
 4. A page opens that says what the extension reads, keeps and sends. It does nothing until you click **Agree and start**.
 5. Open rolimons.com/trades or roblox.com/trades, or reload them if they're open.
 
-**Updating:** in the folder you installed it from, delete the old files and put the new ones in their place, then click the round
+**Updating by hand:** in the folder you installed it from, delete the old files and put the new ones in their place, then click the round
 arrow on the extension's card in chrome://extensions. Keep that same folder where it is, and don't remove the extension: moving
 the one or removing the other deletes your blocked list and settings on that
 computer (export the blocked list first if you do).
