@@ -1,7 +1,13 @@
 /* An item's page on Roblox (src/roblox/pages/roblox-item.js): .rb-it. */
 
-/* In detail. An item's own page on Roblox (src/roblox/pages/roblox-item.js): its Value and USD under Best Price, and a Trade button by each
-   reseller. */
+/* In detail. An item's own page on Roblox (src/roblox/pages/roblox-item.js): a ↗ after its name, its Value and USD under Best Price, and a
+   Trade button and a ↗ by each reseller. */
+
+/* The ↗ after the item's name, to its page on Rolimon's: the profiles' (roblox-profile.css's .rb-pf-link), 0.8 of the name's
+   size and 0.3 from it, in the name's own colour */
+a.rb-it-link { display: inline-flex; vertical-align: -0.05em; width: 0.8em; height: 0.8em; margin-left: 0.3em; color: inherit; opacity: 0.85; text-decoration: none; }
+a.rb-it-link:hover { opacity: 1; color: inherit; }
+a.rb-it-link svg { width: 100%; height: 100%; display: block; }
 
 /* The value's logo its site's blue (Rolimon's, or RoUtility's: src/shared/logos.js, as on the trade pages), the dollar
    sign the picture's green. */
@@ -28,5 +34,11 @@ a.rb-it-trade:hover { text-decoration: none; }
 .rb-it-trade-ic { display: inline-flex; flex: none; width: 16px; height: 16px; }
 .rb-it-trade-ic svg { width: 100%; height: 100%; display: block; }
 
+/* The ↗ after each reseller's name, to that player on Rolimon's: the profiles' (roblox-profile.css's .rb-pf-link), 0.8 of
+   the name's size and 0.3 from it, in the page's own text colour (Roblox's name is a blue link) */
+a.rb-it-player { display: inline-flex; flex: none; width: 0.8em; height: 0.8em; margin-left: 0.3em; vertical-align: -0.05em; color: var(--color-content-emphasis, currentColor); opacity: 0.85; }
+a.rb-it-player:hover { opacity: 1; color: var(--color-content-emphasis, currentColor); }
+a.rb-it-player svg { width: 100%; height: 100%; display: block; }
+
 /* The switches (src/shared/settings.js), at once */
-html[data-rb-off~="it-values"] .rb-it-vals, html[data-rb-off~="it-trade"] .rb-it-trade-box { display: none !important; }
+html[data-rb-off~="it-values"] .rb-it-vals, html[data-rb-off~="it-trade"] .rb-it-trade-box, html[data-rb-off~="it-link"] .rb-it-link, html[data-rb-off~="it-player"] .rb-it-player { display: none !important; }

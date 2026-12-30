@@ -1,6 +1,7 @@
 // The search box in both inventories while you make a trade: by name, acronym or initials. What you type is put into
 // Roblox's own search as a name it knows (Roblox searches the whole inventory, not only the cards shown); then the
 // cards that don't match are hidden here, since Roblox's search answers loosely. Enter picks the best match.
+// Roblox's word filter blanks some items' own names ("batty"), and its search then finds nothing: asked again a letter shorter.
 
 RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
 (function () {
@@ -152,6 +153,14 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
     const asTyped = item.name.toLowerCase().includes(k) || index.whole.has(k);
     return { term: asTyped ? q : item.name.slice(0, MAX), item };
   }
+  // the same words, each a letter shorter (4 letters at least; a word of one letter only when there's no other), for when
+  // Roblox's word filter blanks one of them; '' when that changes nothing
+  function shorter(term) {
+    const all = wordsOf(term);
+    const ws = all.some((w) => w.length > 1) ? all.filter((w) => w.length > 1) : all;
+    const long = (w) => w.length >= 4 && !/^\d+$/.test(w);
+    return ws.some(long) ? [...new Set(ws.map((w) => (long(w) ? w.slice(0, -1) : w)))].join(' ') : '';
+  }
   const isMap = (v) => (v && typeof v === 'object' && v.map && typeof v.map === 'object' ? v : null);
   function takeNames(v, theirs) {
     if (v !== undefined) names = isMap(v);
@@ -178,7 +187,7 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
   }
 
   // --- the box ---
-  const state = new WeakMap(); // our box: { term, item, several, openedAt, tries, givenAt, enter, enterTimer }
+  const state = new WeakMap(); // our box: { asked, term, spare, item, several, openedAt, tries, givenAt, enter, enterTimer, spareTimer }
   const gaveUp = new WeakSet(); // filter rows where Roblox's box didn't open: Roblox's own search left there
   function el(tag, cls, attrs, kids) {
     const e = document.createElement(tag);
@@ -212,8 +221,10 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
         end,
       ]),
     ]);
-    // (givenAt: when Roblox's box last got new words; enter: an Enter waiting for Roblox's answer, { q, at })
-    state.set(box, { term: '', item: null, several: null, openedAt: 0, tries: 0, givenAt: 0, enter: null, enterTimer: 0 });
+    // (asked: the words for what's typed; term: what Roblox's box gets, those or, once they found nothing, spare: the same
+    // a letter shorter, '' when used; givenAt: when Roblox's box last got new words; enter: an Enter waiting for Roblox's
+    // answer, { q, at })
+    state.set(box, { asked: '', term: '', spare: '', item: null, several: null, openedAt: 0, tries: 0, givenAt: 0, enter: null, enterTimer: 0, spareTimer: 0 });
     input.addEventListener('input', () => typed(box));
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && input.value) {
@@ -241,7 +252,10 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
     if (!st) return;
     const text = box.querySelector('.rb-sr-input').value;
     const r = resolve(text);
-    st.term = r.term;
+    if (r.term !== st.asked) { // (the lists read anew under the same words: Roblox's box keeps what it has)
+      st.asked = st.term = r.term;
+      st.spare = shorter(r.term);
+    }
     st.item = r.item;
     st.several = r.several ? new Map(r.several.map((it, i) => [it.id, i])) : null;
     showHint(box, null);
@@ -255,6 +269,7 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
     if (box.isConnected) {
       filterCards(panel, q);
       showHint(box, panel);
+      askShorter(panel, box);
     }
   }
   // the faint name at the box's end: the item an acronym stands for; of several, the first of them among the cards
@@ -275,6 +290,27 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
     const theirs = panel.querySelector('.inventory-search input');
     const loading = [...panel.querySelectorAll('[role="progressbar"]')].some((p) => !p.closest('li.trade-item-card'));
     return !!theirs && theirs.value === st.term && Date.now() - st.givenAt >= SETTLE && !loading;
+  }
+  // nothing at all came back for words a known item has: Roblox's box gets them a letter shorter, once (its word filter, above)
+  function askShorter(panel, box) {
+    const st = state.get(box);
+    clearTimeout(st.spareTimer);
+    if (!st.spare || !st.givenAt) return;
+    const early = SETTLE - (Date.now() - st.givenAt);
+    if (early > 0) { // (an answer quicker than that changes nothing on the page later: looked at again then)
+      st.spareTimer = setTimeout(() => box.isConnected && askShorter(panel, box), early + 20);
+      return;
+    }
+    if (!answered(panel, box)) return;
+    if (panel.querySelector('li.trade-item-card')) {
+      st.spare = ''; // (they find something: not blanked, also in a category that has none of it)
+      return;
+    }
+    const q = typedText(box).toLowerCase();
+    if (!st.item && !st.several && index && !index.lower.some((n) => n.includes(q))) return;
+    st.term = st.spare;
+    st.spare = '';
+    give(panel, box);
   }
   // a card's item, as the lists key it ("b" + the bundle id for a bundle)
   const keyOf = (li) => (li.getAttribute('data-rb-id') ? (li.getAttribute('data-rb-kind') === 'b' ? 'b' : '') + li.getAttribute('data-rb-id') : null);
@@ -384,6 +420,7 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
       st.enter = null;
       return;
     }
+    askShorter(panel, box); // (nothing found: the shorter words' answer waited for)
     const theirs = panel.querySelector('.inventory-search input');
     const early = SETTLE - (Date.now() - st.givenAt);
     const loading = [...panel.querySelectorAll('[role="progressbar"]')].some((p) => !p.closest('li.trade-item-card')); // (Roblox's spinner under the cards)
@@ -432,6 +469,7 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
     const st = state.get(box);
     if (st) {
       clearTimeout(st.enterTimer);
+      clearTimeout(st.spareTimer);
       st.enter = null;
     }
     box.remove(); // (the stylesheet shows Roblox's own search again)
@@ -471,6 +509,7 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
       if (!box.isConnected) continue;
       filterCards(panel, typedText(box).toLowerCase());
       showHint(box, panel);
+      askShorter(panel, box);
       settleEnter(box);
     }
   }

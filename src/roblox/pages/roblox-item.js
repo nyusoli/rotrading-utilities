@@ -1,4 +1,5 @@
-// An item's or a dynamic head's page on Roblox: its Value and USD under Best Price, and a Trade link by each reseller.
+// An item's or a dynamic head's page on Roblox: a ↗ after its name to its page on Rolimon's, its Value and USD under Best
+// Price, and by each reseller a Trade link and a ↗ to that player's page on Rolimon's.
 // It asks nothing of Roblox. The page can change its item without loading again, so the id is read at every pass.
 
 RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
@@ -56,7 +57,8 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
   let askedRt = 0;
   let askedRoli = 0;
   function refresh() {
-    if (!st.read || !set.read || !S.on('it-values')) return;
+    const values = S.on('it-values');
+    if (!st.read || !set.read || !(values || S.on('it-link'))) return;
     const now = Date.now();
     const ask = (type, failed) => {
       try {
@@ -71,7 +73,7 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
           .catch(() => {});
       } catch (e) {} // (the extension was reloaded under the page)
     };
-    const rtWanted = S.usd('item') || S.source('item') === 'routility';
+    const rtWanted = values && (S.usd('item') || S.source('item') === 'routility');
     if (rtWanted && (!st.usd || !st.rt || !st.face || now - st.usd.t > 10 * 60e3) && now - askedRt > 60e3) {
       askedRt = now;
       ask('usd', 'usdFailed');
@@ -123,8 +125,8 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
     const usd = S.usd('item') && st.usd ? pos(st.usd.map[it.key]) : null;
     return { value, usd, listed: value != null || usd != null };
   }
-  const valuePage = (it) =>
-    rtOn() && it.kind !== 'b' ? 'https://routility.io/items/' + it.id : 'https://www.rolimons.com/' + (it.kind === 'b' ? 'bundle/' : 'item/') + it.id;
+  const roliPage = (it) => 'https://www.rolimons.com/' + (it.kind === 'b' ? 'bundle/' : 'item/') + it.id;
+  const valuePage = (it) => (rtOn() && it.kind !== 'b' ? 'https://routility.io/items/' + it.id : roliPage(it));
 
   // --- drawing ---
   const h = (tag, cls, kids) => {
@@ -241,10 +243,57 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
     el.dataset.seller = seller;
     return el;
   }
-  function drawTrades() {
-    const on = set.read && S.on('it-trade') && !!item();
+  // --- the ↗ after the item's name, to its page on Rolimon's, and after each reseller's, to that player's ---
+  const ICON_OPEN = // (src/roblox/trades/trade-values.js's: a box with an arrow out of it)
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2.2V6.76l-8.02 ' +
+    '8.02-1.56-1.56 8.02-8.02H14V3ZM5.5 5H11v2.2H5.7v11.1h11.1V13H19v5.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 ' +
+    '0 0 1 5.5 5Z"/></svg>';
+  function openLink(cls, words) {
+    const a = h('a', cls);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.innerHTML = ICON_OPEN; // (the constant above only)
+    a.setAttribute('aria-label', words);
+    return a;
+  }
+  let itemLink = null;
+  function drawItemLink(it) {
+    const listed = it && set.read && S.on('it-link') && st.roli && typeof st.roli.map[it.key] === 'number';
+    const name = listed ? document.querySelector('.item-details-name-row h1, .item-name-container h1') : null;
+    if (!name) {
+      if (itemLink && itemLink.isConnected) itemLink.remove();
+      return;
+    }
+    if (!itemLink) itemLink = openLink('rb-it-link', "This item on Rolimon's");
+    setAttr(itemLink, 'href', roliPage(it));
+    if (name.lastChild !== itemLink) name.append(itemLink);
+  }
+  // (a reseller's: Roblox's box for the name and its verified badge, ours last in it; without that box, right after the name)
+  function drawPlayerLink(row, seller) {
+    let link = null;
+    for (const a of row.querySelectorAll('a.rb-it-player')) {
+      if (link || !seller) a.remove(); // (one only)
+      else link = a;
+    }
+    const name = seller && row.querySelector('.resale-info a.text-name, .resale-info .username');
+    if (!name) {
+      if (link) link.remove();
+      return;
+    }
+    if (!link) link = openLink('rb-it-player', "This player on Rolimon's");
+    setAttr(link, 'href', 'https://www.rolimons.com/player/' + seller);
+    const box = name.closest('.item-reseller-container');
+    if (box) box.lastElementChild !== link && box.append(link);
+    else if (name.nextElementSibling !== link) name.after(link);
+  }
+
+  function drawRows() {
+    const shown = set.read && !!item();
+    const on = shown && S.on('it-trade');
+    const links = shown && S.on('it-player');
     const me = viewer();
     for (const row of document.querySelectorAll('.reseller-item:not(.routility-owner-row)')) {
+      drawPlayerLink(row, links ? sellerOf(row) : null);
       const ours = row.querySelector('.rb-it-trade-box');
       const seller = on ? sellerOf(row) : null;
       const at = row.querySelector('.reseller-buttons-container');
@@ -268,8 +317,9 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
 
   function draw() {
     const it = item();
+    drawItemLink(it);
     drawValues(it);
-    drawTrades();
+    drawRows();
     refresh();
   }
 
@@ -288,7 +338,7 @@ RB.whenAgreed(() => { // (src/agree/gate.js: nothing before the person agrees)
       draw();
     }, 150);
   }
-  const ours = (n) => n === box || (box && box.contains(n)) || (n instanceof Element && !!n.closest('.rb-it-trade-box'));
+  const ours = (n) => n === box || (box && box.contains(n)) || (n instanceof Element && !!n.closest('.rb-it-trade-box, .rb-it-player, .rb-it-link'));
   new MutationObserver((records) => {
     // (our own change sets nothing off again)
     // (a change of words or of an id has no nodes added or taken: Roblox's unless it's in ours)

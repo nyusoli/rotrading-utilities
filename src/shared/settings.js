@@ -101,10 +101,12 @@ RB.settings = (function () {
     { key: 'pf-trade', site: 'pf', group: 'Profiles', words: 'Trade Items button' },
     { key: 'pf-trade-tab', site: 'pf', group: 'Profiles', words: 'Trade button opens a new tab' },
 
-    // Roblox item pages (src/roblox/pages/roblox-item.js): the item's Value and USD on its own page ("excluding rap"),
-    // and a Trade button by each reseller
+    // Roblox item pages (src/roblox/pages/roblox-item.js): the item's Value and USD on its own page ("excluding rap"), a
+    // Trade button by each reseller, and a ↗ after the item's name and after each reseller's
+    { key: 'it-link', site: 'item', group: 'Item pages', words: "↗ to Rolimon's after the item's name" },
     { key: 'it-values', site: 'item', group: 'Item pages', words: 'Value and USD' },
     { key: 'it-trade', site: 'item', group: 'Item pages', words: 'Trade button by each reseller' },
+    { key: 'it-player', site: 'item', group: 'Item pages', words: "↗ to Rolimon's by each reseller" },
 
     { key: 'notify', site: 'alerts', group: 'Trade notifications', words: 'Trade notifications' },
     { key: 'notify-received', site: 'alerts', group: 'Trade notifications', words: 'Received', needs: ['notify'] },
